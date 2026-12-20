@@ -1,0 +1,40 @@
+{
+ "15x1": [
+  "CatBoostRegressor",
+  "LGBMRegressor",
+  "HistGradientBoostingRegressor",
+  "ExtraTreesRegressor",
+  "RandomForestRegressor",
+  "XGBRegressor",
+  "BayesianRidge",
+  "RidgeCV",
+  "Ridge",
+  "LinearRegression",
+  "OrthogonalMatchingPursuit",
+  "LassoLarsIC",
+  "HuberRegressor",
+  "SGDRegressor",
+  "LinearSVR",
+  "TweedieRegressor",
+  "PLSRegression"
+ ],
+ "60x1": [
+  "HistGradientBoostingRegressor",
+  "LGBMRegressor",
+  "CatBoostRegressor",
+  "ExtraTreesRegressor",
+  "RandomForestRegressor",
+  "XGBRegressor",
+  "BayesianRidge",
+  "RidgeCV",
+  "LinearRegression",
+  "Ridge",
+  "HuberRegressor",
+  "OrthogonalMatchingPursuit",
+  "TweedieRegressor",
+  "LinearSVR",
+  "LassoLarsIC",
+  "PLSRegression",
+  "PoissonRegressor"
+ ]
+}

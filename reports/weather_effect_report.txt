@@ -1,0 +1,59 @@
+
+====================================================================================================
+15min_h1: WEATHER vs NO WEATHER on the development rows (out-of-fold) - the basis for the decision
+====================================================================================================
+  config                    model  rows  RMSE no weather  RMSE weather  change %  CI low %  CI high % CI excludes 0  MAE no weather  MAE weather
+15min_h1    Two-stage XGB + floor 67184           0.3683        0.3690    0.1855   -0.0562     0.4274            no          0.2117       0.2131
+15min_h1 Two-stage XGB (no floor) 67184           0.3686        0.3693    0.1859   -0.0489     0.4266            no          0.2118       0.2132
+15min_h1               Direct XGB 67184           0.3749        0.3754    0.1331   -0.0471     0.3112            no          0.2180       0.2184
+negative change = weather better. CI = paired block bootstrap over whole days (sampling variability of the evaluation days only; no correction for multiple comparisons).
+
+====================================================================================================
+15min_h4: WEATHER vs NO WEATHER on the development rows (out-of-fold) - the basis for the decision
+====================================================================================================
+  config                    model  rows  RMSE no weather  RMSE weather  change %  CI low %  CI high % CI excludes 0  MAE no weather  MAE weather
+15min_h4    Two-stage XGB + floor 67184           0.6743        0.6742   -0.0145   -0.1649     0.1373            no          0.4565       0.4564
+15min_h4 Two-stage XGB (no floor) 67184           0.6744        0.6743   -0.0161   -0.1671     0.1363            no          0.4566       0.4564
+15min_h4               Direct XGB 67184           0.6758        0.6760    0.0225   -0.0925     0.1407            no          0.4571       0.4569
+negative change = weather better. CI = paired block bootstrap over whole days (sampling variability of the evaluation days only; no correction for multiple comparisons).
+
+====================================================================================================
+60min_h1: WEATHER vs NO WEATHER on the development rows (out-of-fold) - the basis for the decision
+====================================================================================================
+  config                    model  rows  RMSE no weather  RMSE weather  change %  CI low %  CI high % CI excludes 0  MAE no weather  MAE weather
+60min_h1    Two-stage XGB + floor 16796           0.4583        0.4565   -0.3876   -0.7216    -0.0724           yes          0.3102       0.3084
+60min_h1 Two-stage XGB (no floor) 16796           0.4584        0.4565   -0.4001   -0.7343    -0.0832           yes          0.3103       0.3084
+60min_h1               Direct XGB 16796           0.4536        0.4535   -0.0233   -0.1532     0.1132            no          0.3019       0.3019
+negative change = weather better. CI = paired block bootstrap over whole days (sampling variability of the evaluation days only; no correction for multiple comparisons).
+
+====================================================================================================
+STATUS
+====================================================================================================
+  15min_h1         dev done (STAGE=dev)
+  15min_h4         dev done (STAGE=dev)
+  60min_h1         dev done (STAGE=dev)
+
+====================================================================================================
+SUMMARY (all configurations)
+====================================================================================================
+  config       set                    model  rows  RMSE no weather  RMSE weather  change %  CI low %  CI high % CI excludes 0
+15min_h1 dev (OOF)    Two-stage XGB + floor 67184           0.3683        0.3690    0.1855   -0.0562     0.4274            no
+15min_h1 dev (OOF) Two-stage XGB (no floor) 67184           0.3686        0.3693    0.1859   -0.0489     0.4266            no
+15min_h1 dev (OOF)               Direct XGB 67184           0.3749        0.3754    0.1331   -0.0471     0.3112            no
+15min_h1      test    Two-stage XGB + floor 26247           0.3077        0.3097    0.6528    0.3207     1.0213           yes
+15min_h1      test Two-stage XGB (no floor) 26247           0.3078        0.3099    0.6781    0.3501     1.0521           yes
+15min_h1      test               Direct XGB 26247           0.3142        0.3148    0.1993   -0.1909     0.5764            no
+15min_h4 dev (OOF)    Two-stage XGB + floor 67184           0.6743        0.6742   -0.0145   -0.1649     0.1373            no
+15min_h4 dev (OOF) Two-stage XGB (no floor) 67184           0.6744        0.6743   -0.0161   -0.1671     0.1363            no
+15min_h4 dev (OOF)               Direct XGB 67184           0.6758        0.6760    0.0225   -0.0925     0.1407            no
+15min_h4      test    Two-stage XGB + floor 26246           0.5839        0.5852    0.2152    0.0047     0.4269           yes
+15min_h4      test Two-stage XGB (no floor) 26246           0.5839        0.5852    0.2149    0.0047     0.4267           yes
+15min_h4      test               Direct XGB 26246           0.5883        0.5881   -0.0447   -0.2315     0.1313            no
+60min_h1 dev (OOF)    Two-stage XGB + floor 16796           0.4583        0.4565   -0.3876   -0.7216    -0.0724           yes
+60min_h1 dev (OOF) Two-stage XGB (no floor) 16796           0.4584        0.4565   -0.4001   -0.7343    -0.0832           yes
+60min_h1 dev (OOF)               Direct XGB 16796           0.4536        0.4535   -0.0233   -0.1532     0.1132            no
+60min_h1      test    Two-stage XGB + floor  6562           0.3836        0.3836    0.0002   -0.4267     0.4707            no
+60min_h1      test Two-stage XGB (no floor)  6562           0.3837        0.3836   -0.0200   -0.4529     0.4576            no
+60min_h1      test               Direct XGB  6562           0.3853        0.3855    0.0464   -0.1515     0.2406            no
+
+How to read: a CI that excludes 0 on BOTH dev and test with the same sign is a consistent effect; if only one of them excludes 0, or the signs differ, call it unclear. Look at the size too: a change of -0.3% is statistically visible but practically irrelevant.

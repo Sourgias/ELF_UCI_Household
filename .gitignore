@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+catboost_info/
+.spyproject/
+
+# raw file is in the repo only as .zip (GitHub limit 100 MB); run codes/00_unzip_raw.py
+data/raw/household_power_consumption.txt
+
+# big outputs: remade by running the scripts
+results/**/predictions_*.csv
+results/runs/
+
+# kept only on the PC
+archive/
+literature/
+
+# secrets, just in case
+*.env
+*token*.txt

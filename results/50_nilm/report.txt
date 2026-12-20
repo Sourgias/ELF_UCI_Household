@@ -1,0 +1,161 @@
+NILM = estimate the 4 parts of the CURRENT bin from the main meter only (no sub-meter inputs).
+
+[nilm60 realtime] bins 32,760 | features 95 (main meter only) | mean kW: sub1 0.068, sub2 0.078, sub3 0.377, unmet 0.571 | total 1.093
+   best on dev_oof (mean RMSE over parts): gbm_proj  (gbm 0.1763, gbm_proj 0.1742, gbm_resid 0.1785)
+   final RMSE:
+part         sub1    sub2    sub3   unmet
+model                                    
+share      0.1609  0.1769  0.2759  0.2709
+gbm        0.1266  0.1346  0.1428  0.1478
+gbm_proj   0.1253  0.1345  0.1413  0.1461
+gbm_resid  0.1265  0.1344  0.1427  0.1544
+   final R2:
+part        sub1   sub2   sub3  unmet
+model                                
+share      0.219  0.217  0.635  0.373
+gbm        0.516  0.546  0.902  0.813
+gbm_proj   0.526  0.547  0.904  0.818
+gbm_resid  0.517  0.548  0.902  0.796
+   final EA:
+part        sub1   sub2   sub3  unmet
+model                                
+share      0.265  0.374  0.739  0.803
+gbm        0.653  0.615  0.903  0.915
+gbm_proj   0.661  0.619  0.903  0.920
+gbm_resid  0.661  0.619  0.904  0.916
+   final F1_on:
+part        sub1   sub2   sub3  unmet
+model                                
+share      0.460  0.331  0.736  0.669
+gbm        0.778  0.527  0.903  0.857
+gbm_proj   0.782  0.530  0.902  0.875
+gbm_resid  0.778  0.527  0.903  0.872
+   share of test-period energy, actual vs gbm_proj: sub1 kitchen 5.4% vs 4.9% | sub2 laundry 6.3% vs 5.8% | sub3 heater+AC 38.7% vs 37.5% | unmetered 49.6% vs 51.8%
+   sub1: gbm_proj vs share (final RMSE): -22.1%  95% CI -26.3 .. -17.9
+   sub2: gbm_proj vs share (final RMSE): -24.0%  95% CI -29.3 .. -18.5
+   sub3: gbm_proj vs share (final RMSE): -48.8%  95% CI -51.9 .. -45.5
+   unmet: gbm_proj vs share (final RMSE): -46.1%  95% CI -49.2 .. -43.3
+   gbm_proj vs gbm (final RMSE): sub1 -1.0% [-1.6, -0.4] | sub2 -0.1% [-0.8, +0.5] | sub3 -1.0% [-1.7, -0.2] | unmet -1.1% [-2.4, -0.1]
+
+[nilm60 offline] bins 32,752 | features 125 (main meter only) | mean kW: sub1 0.068, sub2 0.078, sub3 0.377, unmet 0.570 | total 1.093
+   best on dev_oof (mean RMSE over parts): gbm_proj  (gbm 0.1730, gbm_proj 0.1707, gbm_resid 0.1752)
+   final RMSE:
+part         sub1    sub2    sub3   unmet
+model                                    
+share      0.1609  0.1769  0.2759  0.2709
+gbm        0.1247  0.1337  0.1398  0.1437
+gbm_proj   0.1235  0.1331  0.1381  0.1424
+gbm_resid  0.1246  0.1335  0.1398  0.1514
+   final R2:
+part        sub1   sub2   sub3  unmet
+model                                
+share      0.219  0.217  0.635  0.372
+gbm        0.531  0.553  0.906  0.823
+gbm_proj   0.540  0.557  0.908  0.826
+gbm_resid  0.531  0.554  0.906  0.804
+   final EA:
+part        sub1   sub2   sub3  unmet
+model                                
+share      0.265  0.374  0.739  0.802
+gbm        0.662  0.624  0.905  0.916
+gbm_proj   0.671  0.629  0.905  0.921
+gbm_resid  0.670  0.629  0.906  0.918
+   final F1_on:
+part        sub1   sub2   sub3  unmet
+model                                
+share      0.460  0.331  0.736  0.669
+gbm        0.789  0.559  0.894  0.855
+gbm_proj   0.787  0.560  0.895  0.875
+gbm_resid  0.789  0.559  0.894  0.874
+   share of test-period energy, actual vs gbm_proj: sub1 kitchen 5.4% vs 4.9% | sub2 laundry 6.3% vs 5.7% | sub3 heater+AC 38.8% vs 37.5% | unmetered 49.5% vs 51.9%
+   sub1: gbm_proj vs share (final RMSE): -23.2%  95% CI -27.3 .. -19.3
+   sub2: gbm_proj vs share (final RMSE): -24.8%  95% CI -29.8 .. -19.8
+   sub3: gbm_proj vs share (final RMSE): -49.9%  95% CI -53.2 .. -47.2
+   unmet: gbm_proj vs share (final RMSE): -47.4%  95% CI -50.7 .. -44.5
+   gbm_proj vs gbm (final RMSE): sub1 -0.9% [-1.5, -0.2] | sub2 -0.5% [-1.3, +0.4] | sub3 -1.2% [-2.1, -0.3] | unmet -0.9% [-2.5, +0.5]
+
+[nilm60] realtime vs offline, final RMSE of best_dev (kW):
+part        sub1    sub2    sub3   unmet
+context                                 
+offline   0.1235  0.1331  0.1381  0.1424
+realtime  0.1253  0.1345  0.1413  0.1461
+
+[nilm15 realtime] bins 131,040 | features 105 (main meter only) | mean kW: sub1 0.068, sub2 0.078, sub3 0.377, unmet 0.571 | total 1.093
+   best on dev_oof (mean RMSE over parts): gbm_proj  (gbm 0.2052, gbm_proj 0.2031, gbm_resid 0.2074)
+   final RMSE:
+part         sub1    sub2    sub3   unmet
+model                                    
+share      0.2385  0.2263  0.3281  0.3305
+gbm        0.1575  0.1663  0.1603  0.1738
+gbm_proj   0.1562  0.1640  0.1605  0.1705
+gbm_resid  0.1573  0.1661  0.1602  0.1789
+   final R2:
+part        sub1   sub2   sub3  unmet
+model                                
+share      0.182  0.205  0.576  0.206
+gbm        0.643  0.571  0.899  0.781
+gbm_proj   0.649  0.582  0.899  0.789
+gbm_resid  0.644  0.572  0.899  0.768
+   final EA:
+part        sub1   sub2   sub3  unmet
+model                                
+share      0.171  0.306  0.688  0.766
+gbm        0.680  0.591  0.907  0.907
+gbm_proj   0.682  0.596  0.905  0.914
+gbm_resid  0.684  0.595  0.908  0.912
+   final F1_on:
+part        sub1   sub2  sub3  unmet
+model                               
+share      0.294  0.260  0.74  0.668
+gbm        0.730  0.529  0.93  0.879
+gbm_proj   0.729  0.529  0.93  0.891
+gbm_resid  0.730  0.529  0.93  0.892
+   share of test-period energy, actual vs gbm_proj: sub1 kitchen 5.4% vs 4.6% | sub2 laundry 6.3% vs 5.9% | sub3 heater+AC 38.7% vs 37.7% | unmetered 49.6% vs 51.8%
+   sub1: gbm_proj vs share (final RMSE): -34.5%  95% CI -37.9 .. -31.2
+   sub2: gbm_proj vs share (final RMSE): -27.5%  95% CI -32.8 .. -21.8
+   sub3: gbm_proj vs share (final RMSE): -51.1%  95% CI -53.7 .. -48.2
+   unmet: gbm_proj vs share (final RMSE): -48.4%  95% CI -50.9 .. -45.9
+   gbm_proj vs gbm (final RMSE): sub1 -0.8% [-1.4, -0.3] | sub2 -1.3% [-2.0, -0.6] | sub3 +0.1% [-0.5, +0.8] | unmet -1.9% [-2.7, -1.1]
+
+[nilm15 offline] bins 131,008 | features 145 (main meter only) | mean kW: sub1 0.068, sub2 0.078, sub3 0.377, unmet 0.570 | total 1.093
+   best on dev_oof (mean RMSE over parts): gbm_proj  (gbm 0.1933, gbm_proj 0.1905, gbm_resid 0.1951)
+   final RMSE:
+part         sub1    sub2    sub3   unmet
+model                                    
+share      0.2385  0.2264  0.3281  0.3305
+gbm        0.1542  0.1607  0.1509  0.1680
+gbm_proj   0.1532  0.1579  0.1515  0.1633
+gbm_resid  0.1540  0.1604  0.1508  0.1716
+   final R2:
+part        sub1   sub2   sub3  unmet
+model                                
+share      0.182  0.205  0.576  0.205
+gbm        0.658  0.599  0.910  0.795
+gbm_proj   0.663  0.613  0.910  0.806
+gbm_resid  0.659  0.601  0.911  0.786
+   final EA:
+part        sub1   sub2   sub3  unmet
+model                                
+share      0.172  0.307  0.688  0.766
+gbm        0.700  0.609  0.912  0.910
+gbm_proj   0.706  0.618  0.910  0.918
+gbm_resid  0.707  0.616  0.913  0.916
+   final F1_on:
+part        sub1   sub2   sub3  unmet
+model                                
+share      0.295  0.260  0.740  0.667
+gbm        0.741  0.548  0.933  0.885
+gbm_proj   0.740  0.551  0.933  0.897
+gbm_resid  0.741  0.548  0.933  0.897
+   share of test-period energy, actual vs gbm_proj: sub1 kitchen 5.4% vs 4.3% | sub2 laundry 6.3% vs 6.1% | sub3 heater+AC 38.8% vs 37.5% | unmetered 49.5% vs 52.0%
+   sub1: gbm_proj vs share (final RMSE): -35.8%  95% CI -39.7 .. -31.8
+   sub2: gbm_proj vs share (final RMSE): -30.2%  95% CI -35.9 .. -24.0
+   sub3: gbm_proj vs share (final RMSE): -53.8%  95% CI -56.6 .. -51.5
+   unmet: gbm_proj vs share (final RMSE): -50.6%  95% CI -53.1 .. -48.3
+   gbm_proj vs gbm (final RMSE): sub1 -0.7% [-1.1, -0.2] | sub2 -1.8% [-2.5, -1.1] | sub3 +0.4% [-0.2, +1.1] | unmet -2.8% [-3.8, -2.0]
+
+[nilm15] realtime vs offline, final RMSE of best_dev (kW):
+part        sub1    sub2    sub3   unmet
+context                                 
+offline   0.1532  0.1579  0.1515  0.1633
+realtime  0.1562  0.1640  0.1605  0.1705

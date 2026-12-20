@@ -1,0 +1,84 @@
+   [60x1 direct] final fit all     : 26,207 training rows
+   [60x1 direct] final fit last_2y : 16,728 training rows
+   [60x1 direct] final fit last_1y : 8,761 training rows
+   [60x1 direct] final fit last_6m : 4,369 training rows
+   [60x1 direct] final fit w_hl2y  : 26,207 training rows
+   [60x1 direct] final fit w_hl1y  : 26,207 training rows
+
+[60x1 direct] RMSE (kW) | best on dev_oof: w_hl2y
+split    dev_oof   final
+variant                 
+all       0.4739  0.3852
+last_2y   0.4744  0.3897
+last_1y   0.4794  0.3941
+last_6m   0.4911  0.4153
+w_hl2y    0.4732  0.3851
+w_hl1y    0.4737  0.3838
+   last_2y  vs all (final): +1.17%  95% CI +0.45 .. +1.99
+   last_1y  vs all (final): +2.32%  95% CI +1.27 .. +3.46
+   last_6m  vs all (final): +7.83%  95% CI +5.96 .. +10.01
+   w_hl2y   vs all (final): -0.01%  95% CI -0.64 .. +0.54
+   w_hl1y   vs all (final): -0.35%  95% CI -0.98 .. +0.25
+   [15x1 direct] final fit all     : 104,831 training rows
+   [15x1 direct] final fit last_2y : 66,912 training rows
+   [15x1 direct] final fit last_1y : 35,041 training rows
+   [15x1 direct] final fit last_6m : 17,473 training rows
+   [15x1 direct] final fit w_hl2y  : 104,831 training rows
+   [15x1 direct] final fit w_hl1y  : 104,831 training rows
+
+[15x1 direct] RMSE (kW) | best on dev_oof: w_hl2y
+split    dev_oof   final
+variant                 
+all       0.3862  0.3107
+last_2y   0.3868  0.3122
+last_1y   0.3908  0.3186
+last_6m   0.4018  0.3317
+w_hl2y    0.3852  0.3097
+w_hl1y    0.3859  0.3104
+   last_2y  vs all (final): +0.50%  95% CI -0.02 .. +0.95
+   last_1y  vs all (final): +2.56%  95% CI +1.83 .. +3.26
+   last_6m  vs all (final): +6.77%  95% CI +5.40 .. +8.29
+   w_hl2y   vs all (final): -0.32%  95% CI -0.62 .. -0.03
+   w_hl1y   vs all (final): -0.10%  95% CI -0.50 .. +0.27
+   [15x1 bottom_up] final fit all     : 104,831 training rows
+   [15x1 bottom_up] final fit last_2y : 66,912 training rows
+   [15x1 bottom_up] final fit last_1y : 35,041 training rows
+   [15x1 bottom_up] final fit last_6m : 17,473 training rows
+   [15x1 bottom_up] final fit w_hl2y  : 104,831 training rows
+   [15x1 bottom_up] final fit w_hl1y  : 104,831 training rows
+
+[15x1 bottom_up] RMSE (kW) | best on dev_oof: all
+split    dev_oof   final
+variant                 
+all       0.3772  0.3007
+last_2y   0.3778  0.3061
+last_1y   0.3816  0.3152
+last_6m   0.3901  0.3353
+w_hl2y    0.3773  0.3007
+w_hl1y    0.3776  0.3002
+   last_2y  vs all (final): +1.83%  95% CI +0.79 .. +2.98
+   last_1y  vs all (final): +4.83%  95% CI +3.08 .. +6.83
+   last_6m  vs all (final): +11.51%  95% CI +7.92 .. +16.01
+   w_hl2y   vs all (final): +0.02%  95% CI -0.26 .. +0.29
+   w_hl1y   vs all (final): -0.14%  95% CI -0.52 .. +0.18
+   [15x4 direct] final fit all     : 104,825 training rows
+   [15x4 direct] final fit last_2y : 66,909 training rows
+   [15x4 direct] final fit last_1y : 35,041 training rows
+   [15x4 direct] final fit last_6m : 17,473 training rows
+   [15x4 direct] final fit w_hl2y  : 104,825 training rows
+   [15x4 direct] final fit w_hl1y  : 104,825 training rows
+
+[15x4 direct] RMSE (kW) | best on dev_oof: all
+split    dev_oof   final
+variant                 
+all       0.7021  0.5898
+last_2y   0.7031  0.5948
+last_1y   0.7095  0.6042
+last_6m   0.7231  0.6522
+w_hl2y    0.7032  0.5883
+w_hl1y    0.7034  0.5893
+   last_2y  vs all (final): +0.86%  95% CI +0.34 .. +1.36
+   last_1y  vs all (final): +2.45%  95% CI +1.67 .. +3.34
+   last_6m  vs all (final): +10.60%  95% CI +7.09 .. +15.20
+   w_hl2y   vs all (final): -0.24%  95% CI -0.53 .. +0.06
+   w_hl1y   vs all (final): -0.08%  95% CI -0.43 .. +0.26

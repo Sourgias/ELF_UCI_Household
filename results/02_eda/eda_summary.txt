@@ -1,0 +1,24 @@
+
+1. LOAD COMPONENTS (15-min bins, kW)
+           mean kW  std kW  share %  p95 kW  zero bins %
+total        1.119   1.017  100.000   3.172        0.000
+sub1         0.071   0.308    6.376   0.480       89.465
+sub2         0.082   0.325    7.314   0.132       57.810
+sub3         0.386   0.487   34.459   1.112       35.129
+unmetered    0.580   0.551   51.852   1.830        0.000
+
+2. DAILY PROFILE  weekday peak 2.05 kW at 20.75 h | weekend peak 2.29 kW at 19.25 h | night minimum 0.40 kW
+
+4. SEASONALITY  highest month mean 1.63 kW, lowest 0.62 kW (ratio 2.6x)
+
+5. AUTOCORRELATION  15 min: lag 1 (15 min) 0.84 | lag 4 (1 h) 0.56 | 1 day 0.36 | 1 week 0.39
+                    60 min: lag 1 (1 h) 0.71 | 1 day 0.42 | 1 week 0.46
+   -> the last bin carries far more information than the same time yesterday or last week (daily routine is weak)
+
+6. DISTRIBUTION  median 0.68 kW | p90 2.52 | p99 4.51 | max 8.57 | skewness 1.53 (long right tail = spikes)
+
+7. TEMPERATURE  daily correlation load-temperature r = -0.54 (heating season effect, mostly through the season itself)
+
+8. PHYSICS  √(P²+Q²)/(V·I): median 1.002, within ±5% in 86.0% of the bins (current is rounded to 0.2 A, so low loads scatter more)
+   power factor P/S median 0.992 | bins with sub-meters > total: 0.000%
+   -> two physics rules to use later: S² = P² + Q² (with S = V·I) and  total ≥ sum of the sub-meters (a hard lower bound)

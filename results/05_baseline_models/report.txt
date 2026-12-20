@@ -1,0 +1,30 @@
+
+[15x1]  RMSE (kW); dev_oof rows 83,864 | final rows 26,207
+split        dev_oof   final  skill_vs_persistence_final  skill_vs_ols_blend_final
+model                                                                             
+lgbm          0.3862  0.3107                      0.3641                    0.3226
+ridge         0.4365  0.3683                      0.2462                    0.1970
+ols_blend     0.5357  0.4587                      0.0613                    0.0000
+persistence   0.5687  0.4886                      0.0000                   -0.0653
+   ridge vs ols_blend (final): -19.70%  95% CI -20.74 .. -18.65
+   lgbm vs ols_blend (final): -32.26%  95% CI -33.74 .. -30.81
+
+[60x1]  RMSE (kW); dev_oof rows 20,964 | final rows 6,551
+split        dev_oof   final  skill_vs_persistence_final  skill_vs_ols_blend_final
+model                                                                             
+lgbm          0.4739  0.3852                      0.3411                    0.2322
+ridge         0.5081  0.4308                      0.2630                    0.1413
+ols_blend     0.6014  0.5017                      0.1418                    0.0000
+persistence   0.7022  0.5845                      0.0000                   -0.1652
+   ridge vs ols_blend (final): -14.13%  95% CI -15.73 .. -12.18
+   lgbm vs ols_blend (final): -23.22%  95% CI -25.03 .. -21.35
+
+[15x4]  RMSE (kW); dev_oof rows 83,860 | final rows 26,204
+split        dev_oof   final  skill_vs_persistence_final  skill_vs_ols_blend_final
+model                                                                             
+lgbm          0.7021  0.5898                      0.2705                    0.1075
+ridge         0.7611  0.6492                      0.1970                    0.0175
+ols_blend     0.7777  0.6608                      0.1827                    0.0000
+persistence   0.9511  0.8084                      0.0000                   -0.2235
+   ridge vs ols_blend (final): -1.75%  95% CI -3.33 .. -0.18
+   lgbm vs ols_blend (final): -10.75%  95% CI -12.03 .. -9.33

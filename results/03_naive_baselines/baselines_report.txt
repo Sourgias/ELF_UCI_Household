@@ -1,0 +1,45 @@
+
+[15x1]  dev_oof rows 81,369 (same rows for all) | final rows 26,207 | ols_blend (final fit): persistence 0.770, profile_week 0.153, mean_4_weeks 0.091, constant -0.017
+split                 dev_oof   final  skill_vs_persistence_final
+baseline                                                         
+ols_blend              0.5347  0.4587                      0.0613
+persistence            0.5688  0.4886                      0.0000
+last_hour_mean         0.6828  0.5817                     -0.1905
+profile_weekend        0.8767  0.7689                     -0.5738
+profile_week           0.8779  0.7712                     -0.5784
+mean_4_same_weekdays   0.8918  0.7770                     -0.5904
+profile_month          0.8993  0.7159                     -0.4652
+last_day_mean          0.9715  0.7775                     -0.5913
+same_slot_last_week    1.1005  0.9588                     -0.9623
+same_slot_yesterday    1.1415  0.9261                     -0.8954
+   best on dev_oof: ols_blend | final RMSE 0.4587 vs persistence 0.4886 (-6.13%, 95% CI -6.65 .. -5.65, day-block bootstrap)
+
+[60x1]  dev_oof rows 20,341 (same rows for all) | final rows 6,551 | ols_blend (final fit): persistence 0.540, profile_week 0.321, mean_4_weeks 0.223, constant -0.097
+split                 dev_oof   final  skill_vs_persistence_final
+baseline                                                         
+ols_blend              0.5989  0.5017                      0.1418
+last_hour_mean         0.7030  0.5845                      0.0000
+persistence            0.7030  0.5845                      0.0000
+mean_4_same_weekdays   0.7625  0.6656                     -0.1387
+profile_weekend        0.7690  0.6772                     -0.1585
+profile_week           0.7694  0.6790                     -0.1616
+profile_month          0.7918  0.6160                     -0.0538
+last_day_mean          0.8776  0.6888                     -0.1783
+same_slot_last_week    0.9353  0.8114                     -0.3880
+same_slot_yesterday    0.9777  0.7718                     -0.3203
+   best on dev_oof: ols_blend | final RMSE 0.5017 vs persistence 0.5845 (-14.18%, 95% CI -15.81 .. -12.63, day-block bootstrap)
+
+[15x4]  dev_oof rows 81,368 (same rows for all) | final rows 26,204 | ols_blend (final fit): persistence 0.390, profile_week 0.431, mean_4_weeks 0.249, constant -0.081
+split                 dev_oof   final  skill_vs_persistence_final
+baseline                                                         
+ols_blend              0.7726  0.6608                      0.1827
+profile_weekend        0.8767  0.7690                      0.0488
+profile_week           0.8779  0.7712                      0.0460
+mean_4_same_weekdays   0.8918  0.7771                      0.0388
+profile_month          0.8993  0.7159                      0.1145
+last_hour_mean         0.9341  0.7777                      0.0380
+persistence            0.9518  0.8084                      0.0000
+last_day_mean          0.9838  0.7869                      0.0266
+same_slot_last_week    1.1005  0.9588                     -0.1860
+same_slot_yesterday    1.1415  0.9261                     -0.1456
+   best on dev_oof: ols_blend | final RMSE 0.6608 vs persistence 0.8084 (-18.27%, 95% CI -19.76 .. -16.84, day-block bootstrap)

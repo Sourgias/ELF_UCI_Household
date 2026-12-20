@@ -1,0 +1,153 @@
+R6 apparent power (15-min means, development): sqrt(P^2+Q^2)/(V*I) median 1.002 | within ±5%: 86.0% | within ±10%: 97.1%
+   (current is rounded to 0.2 A in the raw file -> low loads scatter; the identity is a data check, P is what we forecast)
+   power factor P/S: median 0.992, 5% quantile 0.859
+
+[15x1] bounds from development: base load 0.110 kW (min 0.084) | max power 8.57 kW | change from last bin in [-2.96, 3.63] kW
+   share of FINAL-test rows that break each rule (ACTUAL = the measured data):
+rule        non_negative  base_load  sub_floor  max_power   ramp  sub_floor_true
+series                                                                          
+ACTUAL               0.0      0.000      2.186        0.0  0.050             0.0
+best_2D_10           0.0      0.000      0.195        0.0  0.000             NaN
+bottom_up            0.0      0.000      0.000        0.0  0.004             NaN
+direct_05            0.0      0.000      0.206        0.0  0.004             NaN
+ridge_05             0.0      0.027      1.454        0.0  0.000             NaN
+two_stage            0.0      0.000      0.111        0.0  0.000             NaN
+   (sub_floor_true = total below the MEASURED sub-meters: the physical law itself, only for ACTUAL. ACTUAL breaking base_load / sub_floor shows how far those two estimated bounds are from being strict laws)
+   RMSE change after the correction (%, negative = better):
+split                    dev_oof  final
+model      rule                        
+best_2D_10 all_rules      -0.085 -0.104
+           base_load       0.000  0.000
+           max_power       0.000  0.000
+           non_negative    0.000  0.000
+           ramp            0.005  0.000
+           sub_floor      -0.090 -0.104
+bottom_up  all_rules       0.001  0.000
+           base_load      -0.000  0.000
+           max_power       0.000  0.000
+           non_negative    0.000  0.000
+           ramp            0.001  0.000
+           sub_floor       0.000  0.000
+direct_05  all_rules      -0.119 -0.141
+           base_load      -0.000  0.000
+           max_power       0.000  0.000
+           non_negative    0.000  0.000
+           ramp            0.001 -0.000
+           sub_floor      -0.120 -0.140
+ridge_05   all_rules      -3.332 -4.061
+           base_load      -0.005 -0.001
+           max_power       0.000  0.000
+           non_negative    0.000  0.000
+           ramp           -0.001  0.000
+           sub_floor      -3.325 -4.060
+two_stage  all_rules       0.216 -0.043
+           base_load       0.000  0.000
+           max_power       0.000  0.000
+           non_negative    0.000  0.000
+           ramp           -0.005  0.000
+           sub_floor       0.221 -0.043
+   direct_05   + all rules (final): RMSE 0.3107 -> 0.3103 (-0.141%, 95% CI [-0.23, -0.07]), rows changed 344 of 26,207
+   ridge_05    + all rules (final): RMSE 0.3683 -> 0.3533 (-4.061%, 95% CI [-4.81, -3.41]), rows changed 586 of 26,207
+   best_2D_10  + all rules (final): RMSE 0.3074 -> 0.3071 (-0.104%, 95% CI [-0.16, -0.05]), rows changed 305 of 26,207
+   two_stage   + all rules (final): RMSE 0.3048 -> 0.3047 (-0.043%, 95% CI [-0.08, -0.01]), rows changed 356 of 26,207
+   bottom_up   + all rules (final): RMSE 0.3007 -> 0.3007 (+0.000%, 95% CI [+0.00, +0.00]), rows changed 306 of 26,207
+
+[60x1] bounds from development: base load 0.156 kW (min 0.139) | max power 6.56 kW | change from last bin in [-3.24, 3.17] kW
+   share of FINAL-test rows that break each rule (ACTUAL = the measured data):
+rule        non_negative  base_load  sub_floor  max_power   ramp  sub_floor_true
+series                                                                          
+ACTUAL             0.000      1.328      5.724        0.0  0.015             0.0
+best_2D_10         0.000      0.000      0.107        0.0  0.000             NaN
+bottom_up          0.000      0.000      0.000        0.0  0.000             NaN
+direct_05          0.000      0.000      0.153        0.0  0.000             NaN
+ridge_05           0.015      0.748      1.878        0.0  0.000             NaN
+two_stage          0.000      0.000      0.153        0.0  0.000             NaN
+   (sub_floor_true = total below the MEASURED sub-meters: the physical law itself, only for ACTUAL. ACTUAL breaking base_load / sub_floor shows how far those two estimated bounds are from being strict laws)
+   RMSE change after the correction (%, negative = better):
+split                    dev_oof  final
+model      rule                        
+best_2D_10 all_rules       0.005 -0.007
+           base_load       0.000  0.000
+           max_power       0.000  0.000
+           non_negative    0.000  0.000
+           ramp            0.011  0.000
+           sub_floor      -0.006 -0.007
+bottom_up  all_rules       0.013  0.000
+           base_load      -0.001  0.000
+           max_power       0.000  0.000
+           non_negative    0.000  0.000
+           ramp            0.014  0.000
+           sub_floor       0.000  0.000
+direct_05  all_rules      -0.002  0.004
+           base_load      -0.001  0.000
+           max_power       0.000  0.000
+           non_negative    0.000  0.000
+           ramp           -0.000  0.000
+           sub_floor      -0.001  0.004
+ridge_05   all_rules      -0.693 -0.553
+           base_load      -0.057 -0.037
+           max_power       0.000  0.000
+           non_negative   -0.003 -0.002
+           ramp            0.000  0.000
+           sub_floor      -0.653 -0.528
+two_stage  all_rules       0.015 -0.042
+           base_load      -0.004  0.000
+           max_power       0.000  0.000
+           non_negative    0.000  0.000
+           ramp            0.019  0.000
+           sub_floor       0.000 -0.042
+   direct_05   + all rules (final): RMSE 0.3852 -> 0.3852 (+0.004%, 95% CI [-0.03, +0.05]), rows changed 212 of 6,551
+   ridge_05    + all rules (final): RMSE 0.4308 -> 0.4284 (-0.553%, 95% CI [-0.78, -0.37]), rows changed 273 of 6,551
+   best_2D_10  + all rules (final): RMSE 0.3808 -> 0.3808 (-0.007%, 95% CI [-0.03, +0.02]), rows changed 146 of 6,551
+   two_stage   + all rules (final): RMSE 0.3838 -> 0.3837 (-0.042%, 95% CI [-0.11, +0.01]), rows changed 227 of 6,551
+   bottom_up   + all rules (final): RMSE 0.3804 -> 0.3804 (+0.000%, 95% CI [+0.00, +0.00]), rows changed 156 of 6,551
+
+[15x4] bounds from development: base load 0.110 kW (min 0.084) | max power 8.57 kW | change from last bin in [-4.59, 4.68] kW
+   share of FINAL-test rows that break each rule (ACTUAL = the measured data):
+rule        non_negative  base_load  sub_floor  max_power   ramp  sub_floor_true
+series                                                                          
+ACTUAL             0.000      0.000     14.338        0.0  0.042             0.0
+best_2D_10         0.000      0.000      0.351        0.0  0.015             NaN
+bottom_up          0.000      0.000      0.000        0.0  0.008             NaN
+direct_05          0.000      0.000      0.229        0.0  0.015             NaN
+ridge_05           0.095      0.603      5.209        0.0  0.008             NaN
+two_stage          0.000      0.000      0.130        0.0  0.008             NaN
+   (sub_floor_true = total below the MEASURED sub-meters: the physical law itself, only for ACTUAL. ACTUAL breaking base_load / sub_floor shows how far those two estimated bounds are from being strict laws)
+   RMSE change after the correction (%, negative = better):
+split                    dev_oof  final
+model      rule                        
+best_2D_10 all_rules      -0.105 -0.044
+           base_load       0.000  0.000
+           max_power       0.000  0.000
+           non_negative    0.000  0.000
+           ramp            0.009 -0.000
+           sub_floor      -0.114 -0.044
+bottom_up  all_rules       0.002 -0.001
+           base_load       0.000  0.000
+           max_power       0.000  0.000
+           non_negative    0.000  0.000
+           ramp            0.002 -0.001
+           sub_floor       0.000  0.000
+direct_05  all_rules      -0.039 -0.007
+           base_load      -0.000  0.000
+           max_power       0.000  0.000
+           non_negative    0.000  0.000
+           ramp            0.005 -0.001
+           sub_floor      -0.043 -0.006
+ridge_05   all_rules      -1.217 -1.567
+           base_load      -0.057 -0.027
+           max_power       0.000  0.000
+           non_negative   -0.017 -0.004
+           ramp            0.000 -0.000
+           sub_floor      -1.203 -1.557
+two_stage  all_rules      -0.050 -0.006
+           base_load      -0.000  0.000
+           max_power       0.000  0.000
+           non_negative    0.000  0.000
+           ramp           -0.010 -0.001
+           sub_floor      -0.040 -0.005
+   direct_05   + all rules (final): RMSE 0.5898 -> 0.5897 (-0.007%, 95% CI [-0.03, +0.01]), rows changed 929 of 26,204
+   ridge_05    + all rules (final): RMSE 0.6492 -> 0.6390 (-1.567%, 95% CI [-1.80, -1.35]), rows changed 1,871 of 26,204
+   best_2D_10  + all rules (final): RMSE 0.5824 -> 0.5822 (-0.044%, 95% CI [-0.08, -0.00]), rows changed 805 of 26,204
+   two_stage   + all rules (final): RMSE 0.5856 -> 0.5856 (-0.006%, 95% CI [-0.02, +0.01]), rows changed 888 of 26,204
+   bottom_up   + all rules (final): RMSE 0.5881 -> 0.5881 (-0.001%, 95% CI [-0.00, +0.00]), rows changed 755 of 26,204

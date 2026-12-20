@@ -1,0 +1,47 @@
+origins with full history and all 4 target quarters: 130,074 | features 24 (active-power history + calendar only)
+
+RMSE (kW), dev_oof:
+target                step 1  step 2  step 3  step 4  hour mean
+model      strategy                                            
+extratrees direct     0.5179  0.6532  0.7074  0.7350     0.5239
+           recursive  0.5179  0.6579  0.7204  0.7596     0.5330
+lgbm       direct     0.5147  0.6531  0.7103  0.7417     0.5221
+           recursive  0.5147  0.6687  0.7415  0.7834     0.5448
+mean_3     direct     0.5132  0.6517  0.7085  0.7397     0.5242
+           recursive  0.5132  0.6535  0.7135  0.7493     0.5270
+ridge      direct     0.5336  0.6866  0.7571  0.8010     0.5704
+           recursive  0.5336  0.6842  0.7480  0.7844     0.5619
+
+RMSE (kW), final:
+target                step 1  step 2  step 3  step 4  hour mean
+model      strategy                                            
+extratrees direct     0.4346  0.5463  0.5927  0.6131     0.4344
+           recursive  0.4346  0.5500  0.6057  0.6386     0.4436
+lgbm       direct     0.4289  0.5420  0.5911  0.6134     0.4311
+           recursive  0.4289  0.5486  0.6085  0.6454     0.4440
+mean_3     direct     0.4341  0.5472  0.5956  0.6181     0.4376
+           recursive  0.4341  0.5485  0.6014  0.6314     0.4409
+ridge      direct     0.4575  0.5818  0.6414  0.6743     0.4813
+           recursive  0.4575  0.5800  0.6342  0.6623     0.4743
+
+Recursive vs direct (final, bootstrap by day):
+   ridge      step 4   : recursive vs direct -1.78%  95% CI -2.24 .. -1.35
+   ridge      hour mean: recursive vs direct -1.47%  95% CI -1.78 .. -1.18
+   lgbm       step 4   : recursive vs direct +5.22%  95% CI +3.95 .. +6.56
+   lgbm       hour mean: recursive vs direct +2.99%  95% CI +2.18 .. +3.86
+   extratrees step 4   : recursive vs direct +4.15%  95% CI +3.40 .. +4.93
+   extratrees hour mean: recursive vs direct +2.12%  95% CI +1.60 .. +2.64
+   mean_3     step 4   : recursive vs direct +2.16%  95% CI +1.49 .. +2.82
+   mean_3     hour mean: recursive vs direct +0.75%  95% CI +0.31 .. +1.18
+
+Do the errors cancel? (final, recursive) correlation of the errors of step 1 with steps 2-4, and hour-mean RMSE vs mean of the step RMSEs:
+   ridge      recursive: corr(e1, e2..e4) +0.61, +0.40, +0.28 | step RMSE 0.457, 0.580, 0.634, 0.662 | hour-mean RMSE 0.474
+   ridge      direct   : corr(e1, e2..e4) +0.62, +0.41, +0.29 | step RMSE 0.457, 0.582, 0.641, 0.674 | hour-mean RMSE 0.481
+   lgbm       recursive: corr(e1, e2..e4) +0.57, +0.35, +0.23 | step RMSE 0.429, 0.549, 0.608, 0.645 | hour-mean RMSE 0.444
+   lgbm       direct   : corr(e1, e2..e4) +0.58, +0.35, +0.23 | step RMSE 0.429, 0.542, 0.591, 0.613 | hour-mean RMSE 0.431
+   extratrees recursive: corr(e1, e2..e4) +0.58, +0.36, +0.23 | step RMSE 0.435, 0.550, 0.606, 0.639 | hour-mean RMSE 0.444
+   extratrees direct   : corr(e1, e2..e4) +0.58, +0.36, +0.23 | step RMSE 0.435, 0.546, 0.593, 0.613 | hour-mean RMSE 0.434
+   mean_3     recursive: corr(e1, e2..e4) +0.58, +0.36, +0.24 | step RMSE 0.434, 0.549, 0.601, 0.631 | hour-mean RMSE 0.441
+   mean_3     direct   : corr(e1, e2..e4) +0.59, +0.37, +0.24 | step RMSE 0.434, 0.547, 0.596, 0.618 | hour-mean RMSE 0.438
+
+Reference: 05 direct 15x4 lgbm with ALL 259 features (its own rows): RMSE 0.5898

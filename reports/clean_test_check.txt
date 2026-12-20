@@ -1,0 +1,112 @@
+Loading C:\Users\User\Desktop\Energy Load Forecasting\Datasets\household_power_consumption.txt
+Raw minutes: 1,971,360 | filled (NaN in raw): 25,973 (1.32%)
+
+####################################################################################################
+# 15min_h1  (resolution 15 min, horizon 1 step = 15 min)
+####################################################################################################
+Predictions: two_stage_predictions_15min_h1_final.csv
+Test rows: 26,247 | excluded in A: 976 (3.72%) | excluded in B: 2,043 (7.78%)
+
+RMSE (kW) on the three row sets, and on the excluded rows only:
+                       RMSE ALL  RMSE A (target clean)  RMSE B (target+input clean)  RMSE on excluded rows only (B)  MAE ALL  MAE A
+Two-stage XGB + floor    0.3077                 0.3124                       0.3115                          0.2591   0.1765 0.1785
+BU final                 0.3014                 0.3058                       0.3050                          0.2555   0.1726 0.1741
+BU baseline              0.3023                 0.3066                       0.3058                          0.2568   0.1744 0.1758
+Direct XGB               0.3142                 0.3189                       0.3181                          0.2633   0.1835 0.1858
+Direct XGB + extras      0.3141                 0.3190                       0.3183                          0.2591   0.1827 0.1850
+Ridge                    0.3682                 0.3748                       0.3741                          0.2886   0.2158 0.2216
+Naive: persistence       0.4887                 0.4978                       0.4955                          0.3996   0.2769 0.2874
+
+Paired block bootstrap (1000 resamples of whole days), RMSE change a vs b in % (negative = a better):
+  [ALL] days used: 274
+     BU final vs Direct XGB: -4.07%   95% CI [-4.66%, -3.52%]   CI excludes 0: yes
+     Two-stage XGB + floor vs BU final: +2.09%   95% CI [+1.61%, +2.61%]   CI excludes 0: yes
+     Two-stage XGB + floor vs Direct XGB: -2.06%   95% CI [-2.62%, -1.54%]   CI excludes 0: yes
+  [A (target clean)] days used: 268
+     BU final vs Direct XGB: -4.11%   95% CI [-4.69%, -3.51%]   CI excludes 0: yes
+     Two-stage XGB + floor vs BU final: +2.16%   95% CI [+1.67%, +2.69%]   CI excludes 0: yes
+     Two-stage XGB + floor vs Direct XGB: -2.04%   95% CI [-2.56%, -1.51%]   CI excludes 0: yes
+  [B (target+input clean)] days used: 265
+     BU final vs Direct XGB: -4.13%   95% CI [-4.79%, -3.54%]   CI excludes 0: yes
+     Two-stage XGB + floor vs BU final: +2.13%   95% CI [+1.60%, +2.62%]   CI excludes 0: yes
+     Two-stage XGB + floor vs Direct XGB: -2.09%   95% CI [-2.62%, -1.60%]   CI excludes 0: yes
+
+####################################################################################################
+# 15min_h4  (resolution 15 min, horizon 4 step = 60 min)
+####################################################################################################
+Predictions: two_stage_predictions_15min_h4_final.csv
+Test rows: 26,246 | excluded in A: 976 (3.72%) | excluded in B: 2,052 (7.82%)
+
+RMSE (kW) on the three row sets, and on the excluded rows only:
+                       RMSE ALL  RMSE A (target clean)  RMSE B (target+input clean)  RMSE on excluded rows only (B)  MAE ALL  MAE A
+Two-stage XGB + floor    0.5839                 0.5920                       0.5895                          0.5136   0.3919 0.3982
+BU final                 0.5793                 0.5877                       0.5851                          0.5059   0.3927 0.3991
+BU baseline              0.5799                 0.5880                       0.5856                          0.5084   0.3952 0.4012
+Direct XGB               0.5883                 0.5960                       0.5933                          0.5265   0.4011 0.4056
+Direct XGB + extras      0.5883                 0.5961                       0.5925                          0.5351   0.3994 0.4049
+Ridge                    0.6481                 0.6579                       0.6541                          0.5722   0.4541 0.4637
+Naive: persistence       0.8084                 0.8234                       0.8173                          0.6945   0.5012 0.5201
+
+Paired block bootstrap (1000 resamples of whole days), RMSE change a vs b in % (negative = a better):
+  [ALL] days used: 274
+     BU final vs Direct XGB: -1.53%   95% CI [-2.00%, -1.08%]   CI excludes 0: yes
+     Two-stage XGB + floor vs BU final: +0.79%   95% CI [+0.31%, +1.23%]   CI excludes 0: yes
+     Two-stage XGB + floor vs Direct XGB: -0.76%   95% CI [-1.19%, -0.30%]   CI excludes 0: yes
+  [A (target clean)] days used: 268
+     BU final vs Direct XGB: -1.39%   95% CI [-1.85%, -0.97%]   CI excludes 0: yes
+     Two-stage XGB + floor vs BU final: +0.73%   95% CI [+0.28%, +1.18%]   CI excludes 0: yes
+     Two-stage XGB + floor vs Direct XGB: -0.67%   95% CI [-1.09%, -0.27%]   CI excludes 0: yes
+  [B (target+input clean)] days used: 265
+     BU final vs Direct XGB: -1.38%   95% CI [-1.81%, -0.96%]   CI excludes 0: yes
+     Two-stage XGB + floor vs BU final: +0.74%   95% CI [+0.31%, +1.19%]   CI excludes 0: yes
+     Two-stage XGB + floor vs Direct XGB: -0.64%   95% CI [-1.08%, -0.22%]   CI excludes 0: yes
+
+####################################################################################################
+# 60min_h1  (resolution 60 min, horizon 1 step = 60 min)
+####################################################################################################
+Predictions: two_stage_predictions_60min_h1_final.csv
+Test rows: 6,562 | excluded in A: 253 (3.86%) | excluded in B: 528 (8.05%)
+Check vs two_stage_results_60min_h1_final.csv: max |RMSE difference| over 10 models = 1.29e-10  ->  OK
+
+RMSE (kW) on the three row sets, and on the excluded rows only:
+                       RMSE ALL  RMSE A (target clean)  RMSE B (target+input clean)  RMSE on excluded rows only (B)  MAE ALL  MAE A
+Two-stage XGB + floor    0.3836                 0.3880                       0.3871                          0.3408   0.2571 0.2593
+BU final                 0.3772                 0.3818                       0.3809                          0.3327   0.2534 0.2558
+BU baseline              0.3789                 0.3833                       0.3824                          0.3357   0.2555 0.2577
+Direct XGB               0.3853                 0.3906                       0.3898                          0.3301   0.2578 0.2619
+Direct XGB + extras      0.3840                 0.3894                       0.3879                          0.3366   0.2574 0.2619
+Ridge                    0.4307                 0.4372                       0.4356                          0.3691   0.3028 0.3094
+Naive: persistence       0.5844                 0.5949                       0.5931                          0.4748   0.3777 0.3917
+
+Paired block bootstrap (1000 resamples of whole days), RMSE change a vs b in % (negative = a better):
+  [ALL] days used: 274
+     BU final vs Direct XGB: -2.11%   95% CI [-2.87%, -1.33%]   CI excludes 0: yes
+     Two-stage XGB + floor vs BU final: +1.69%   95% CI [+0.93%, +2.45%]   CI excludes 0: yes
+     Two-stage XGB + floor vs Direct XGB: -0.45%   95% CI [-1.10%, +0.13%]   CI excludes 0: no
+  [A (target clean)] days used: 268
+     BU final vs Direct XGB: -2.27%   95% CI [-3.01%, -1.51%]   CI excludes 0: yes
+     Two-stage XGB + floor vs BU final: +1.62%   95% CI [+0.83%, +2.38%]   CI excludes 0: yes
+     Two-stage XGB + floor vs Direct XGB: -0.69%   95% CI [-1.31%, -0.10%]   CI excludes 0: yes
+  [B (target+input clean)] days used: 265
+     BU final vs Direct XGB: -2.29%   95% CI [-3.07%, -1.57%]   CI excludes 0: yes
+     Two-stage XGB + floor vs BU final: +1.64%   95% CI [+0.96%, +2.37%]   CI excludes 0: yes
+     Two-stage XGB + floor vs Direct XGB: -0.69%   95% CI [-1.39%, -0.07%]   CI excludes 0: yes
+
+====================================================================================================
+VERDICT (copy this block back to Claude)
+====================================================================================================
+15min_h1 | BU final vs Direct XGB: UNCHANGED (same sign and same significance on ALL, A and B)
+15min_h1 | Two-stage XGB + floor vs BU final: UNCHANGED (same sign and same significance on ALL, A and B)
+15min_h1 | Two-stage XGB + floor vs Direct XGB: UNCHANGED (same sign and same significance on ALL, A and B)
+15min_h4 | BU final vs Direct XGB: UNCHANGED (same sign and same significance on ALL, A and B)
+15min_h4 | Two-stage XGB + floor vs BU final: UNCHANGED (same sign and same significance on ALL, A and B)
+15min_h4 | Two-stage XGB + floor vs Direct XGB: UNCHANGED (same sign and same significance on ALL, A and B)
+60min_h1 | BU final vs Direct XGB: UNCHANGED (same sign and same significance on ALL, A and B)
+60min_h1 | Two-stage XGB + floor vs BU final: UNCHANGED (same sign and same significance on ALL, A and B)
+60min_h1 | Two-stage XGB + floor vs Direct XGB: CHANGED -> ALL: -0.45% (CI excludes 0: no); A (target clean): -0.69% (CI excludes 0: yes); B (target+input clean): -0.69% (CI excludes 0: yes)
+
+How to read CHANGED: look at the point estimates first. If they hardly move and only 'CI excludes 0' flips, the cause is fewer days
+(wider CI), not a different ordering. A real change is a different sign or a clearly different size.
+
+Note: the bootstrap here resamples calendar days; it is close to, but not identical with, the sliding 1-day-window bootstrap of the main scripts,
+so the ALL row set can differ slightly from the published CI. Compare ALL, A and B with each other, not with the published table.

@@ -1,0 +1,14 @@
+{
+ "60x1": {
+  "best_nn": "nn_soft3",
+  "w_nn": 0.0
+ },
+ "15x1": {
+  "best_nn": "nn_soft3",
+  "w_nn": 0.0
+ },
+ "15x4": {
+  "best_nn": "nn_direct",
+  "w_nn": 0.0
+ }
+}

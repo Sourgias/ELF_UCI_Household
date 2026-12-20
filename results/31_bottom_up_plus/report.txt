@@ -1,0 +1,48 @@
+
+[60x1] RMSE (kW)  | dev_oof rows 20,964 | final 6,551 | blend weight on bu_ens (dev_oof): 0.75
+split        dev_oof   final
+model                       
+blend_bu_2D   0.4612  0.3769
+bu_xgb10      0.4617  0.3780
+bu_ens        0.4618  0.3774
+mean_bu_2D    0.4620  0.3774
+bu_lgbm10     0.4642  0.3781
+best_2D_10    0.4674  0.3808
+bu_05         0.4680  0.3804
+direct_05     0.4739  0.3852
+   best variant on dev_oof: blend_bu_2D
+   blend_bu_2D vs bu_05 (final): -0.90%  95% CI -1.65 .. -0.21
+   blend_bu_2D vs best_2D_10 (final): -1.02%  95% CI -1.56 .. -0.50
+   blend_bu_2D vs direct_05 (final): -2.14%  95% CI -2.96 .. -1.39
+
+[15x1] RMSE (kW)  | dev_oof rows 83,864 | final 26,207 | blend weight on bu_ens (dev_oof): 0.80
+split        dev_oof   final
+model                       
+blend_bu_2D   0.3740  0.2998
+bu_ens        0.3745  0.2999
+bu_lgbm10     0.3748  0.3003
+mean_bu_2D    0.3755  0.3012
+bu_05         0.3772  0.3007
+bu_xgb10      0.3775  0.3014
+best_2D_10    0.3841  0.3074
+direct_05     0.3862  0.3107
+   best variant on dev_oof: blend_bu_2D
+   blend_bu_2D vs bu_05 (final): -0.29%  95% CI -0.57 .. +0.02
+   blend_bu_2D vs best_2D_10 (final): -2.47%  95% CI -3.02 .. -1.97
+   blend_bu_2D vs direct_05 (final): -3.51%  95% CI -4.08 .. -2.96
+
+[15x4] RMSE (kW)  | dev_oof rows 83,860 | final 26,204 | blend weight on bu_ens (dev_oof): 0.70
+split        dev_oof   final
+model                       
+blend_bu_2D   0.6889  0.5799
+mean_bu_2D    0.6895  0.5799
+bu_ens        0.6899  0.5813
+bu_lgbm10     0.6912  0.5815
+bu_xgb10      0.6918  0.5833
+best_2D_10    0.6951  0.5824
+bu_05         0.6989  0.5881
+direct_05     0.7021  0.5898
+   best variant on dev_oof: blend_bu_2D
+   blend_bu_2D vs bu_05 (final): -1.39%  95% CI -1.79 .. -1.01
+   blend_bu_2D vs best_2D_10 (final): -0.42%  95% CI -0.72 .. -0.13
+   blend_bu_2D vs direct_05 (final): -1.66%  95% CI -2.09 .. -1.19

@@ -1,0 +1,43 @@
+saved bins_15min_rawsub3.parquet (without sub3 standby fix)
+saved bins_60min_rawsub3.parquet (without sub3 standby fix)
+saved bins_15min.parquet: 134,400 bins on the grid, 131,424 with complete data, 48 columns
+saved bins_60min.parquet: 33,600 bins on the grid, 32,856 with complete data, 48 columns
+raw rows 2,075,259 | kept 1,971,360 after removing months ['2006-12', '2008-08', '2010-11'] (2007-01-01 00:00:00 .. 2010-10-31 23:59:00)
+invented (forward-filled) minutes: 25,973 (1.32%) in 67 stretches | minutes where the sub-meters exceed the total: 0.008%
+sub3 standby fix: 457,527 minutes with sub3 = 1 Wh moved to the unmetered load (total unchanged)
+final test period: from 2010-02-01 00:00:00 to the end of the data, the same for every config
+
+[15x1] 15 min bins, target = mean kW of the bin starting 15 min after the row stamp
+   rows 131,038 | features 259 | development 104,831 (2007-01-03 00:00:00 .. 2010-01-31 23:45:00) | final test 26,207 (2010-02-01 00:00:00 .. 2010-10-31 23:30:00)
+   target bins containing invented minutes: dev 819 | final 976
+
+[60x1] 60 min bins, target = mean kW of the bin starting 60 min after the row stamp
+   rows 32,758 | features 203 | development 26,207 (2007-01-03 00:00:00 .. 2010-01-31 23:00:00) | final test 6,551 (2010-02-01 00:00:00 .. 2010-10-31 22:00:00)
+   target bins containing invented minutes: dev 245 | final 253
+
+[15x4] 15 min bins, target = mean kW of the bin starting 60 min after the row stamp
+   rows 131,032 | features 259 | development 104,825 (2007-01-03 00:00:00 .. 2010-01-31 23:00:00) | final test 26,204 (2010-02-01 00:00:00 .. 2010-10-31 22:45:00)
+   target bins containing invented minutes: dev 819 | final 976
+
+NAIVE FORECASTS (no training) - the floor every model must beat
+config split                  forecast   rows    MAE   RMSE      R2  CVRMSE_pct  NRMSE_pct    bias
+  15x1   dev         naive_persistence 104831 0.3173 0.5683  0.6881     50.8029     6.7005 -0.0000
+  15x1   dev naive_same_slot_yesterday 104831 0.7617 1.1496 -0.2762    102.7632    13.5536 -0.0003
+  15x1   dev naive_same_slot_last_week 103873 0.7373 1.1191 -0.2111    100.1218    13.1933  0.0008
+  15x1 final         naive_persistence  26207 0.2768 0.4886  0.6451     49.3115     6.7564 -0.0001
+  15x1 final naive_same_slot_yesterday  26207 0.6126 0.9261 -0.2750     93.4650    12.8060  0.0008
+  15x1 final naive_same_slot_last_week  26207 0.6548 0.9588 -0.3667     96.7651    13.2581  0.0151
+  60x1   dev         naive_persistence  26207 0.4572 0.7030  0.4179     62.8381    10.9468 -0.0000
+  60x1   dev naive_same_slot_yesterday  26207 0.6688 0.9875 -0.1486     88.2721    15.3776 -0.0003
+  60x1   dev naive_same_slot_last_week  25969 0.6438 0.9567 -0.0801     85.5977    14.8979  0.0008
+  60x1 final         naive_persistence   6551 0.3776 0.5845  0.3608     58.9920    11.8214 -0.0003
+  60x1 final naive_same_slot_yesterday   6551 0.5204 0.7718 -0.1142     77.8873    15.6079  0.0008
+  60x1 final naive_same_slot_last_week   6551 0.5674 0.8114 -0.2314     81.8827    16.4085  0.0151
+  15x4   dev         naive_persistence 104825 0.5947 0.9529  0.1232     85.1772    11.2344 -0.0000
+  15x4   dev naive_same_slot_yesterday 104825 0.7617 1.1497 -0.2762    102.7634    13.5539 -0.0003
+  15x4   dev naive_same_slot_last_week 103873 0.7373 1.1191 -0.2111    100.1218    13.1933  0.0008
+  15x4 final         naive_persistence  26204 0.5011 0.8084  0.0284     81.5854    11.1792 -0.0003
+  15x4 final naive_same_slot_yesterday  26204 0.6126 0.9261 -0.2751     93.4628    12.8067  0.0008
+  15x4 final naive_same_slot_last_week  26204 0.6549 0.9588 -0.3668     96.7627    13.2589  0.0151
+
+(old pipeline, 15 min x 1, test 2010-01-31 14:00 on: persistence RMSE 0.4887, MAE 0.2769, R2 0.6456 -> should be very close)

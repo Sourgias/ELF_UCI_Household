@@ -1,0 +1,15 @@
+# core (enough for most scripts)
+numpy
+pandas
+pyarrow
+scikit-learn
+matplotlib
+lightgbm
+holidays
+
+# only some scripts
+xgboost        # 10_tuning
+catboost       # 10_tuning
+optuna         # 10_tuning
+lazypredict    # 04_lazy_predict
+tensorflow     # 20, 21, 35 (LSTM)

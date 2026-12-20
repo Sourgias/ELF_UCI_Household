@@ -1,0 +1,45 @@
+
+[60x1] RMSE (kW)   dev_oof rows 16,768 (= two-stage OOF rows) | final 6,551
+split                     dev_oof   final
+model                                    
+best_2D_mean_of_tuned_10   0.4474  0.3808
+bottom_up_clip0            0.4479  0.3802
+bottom_up                  0.4482  0.3804
+direct_05                  0.4543  0.3852
+two_stage                  0.4609  0.3838
+ols_blend                  0.5807  0.5017
+   parts on the final test (kW):  sub1 mean 0.054 RMSE 0.140 R2 0.41 | sub2 mean 0.062 RMSE 0.166 R2 0.31 | sub3 mean 0.384 RMSE 0.241 R2 0.72 | unmet mean 0.491 RMSE 0.160 R2 0.78
+   bottom_up        vs direct_05 (final): -1.25%  95% CI -2.20 .. -0.34
+   bottom_up_clip0  vs direct_05 (final): -1.29%  95% CI -2.25 .. -0.37
+   two_stage        vs direct_05 (final): -0.35%  95% CI -1.18 .. +0.57
+   two_stage        vs best_2D_mean_of_tuned_10 (final): +0.79%  95% CI -0.02 .. +1.71
+
+[15x1] RMSE (kW)   dev_oof rows 67,088 (= two-stage OOF rows) | final 26,207
+split                     dev_oof   final
+model                                    
+bottom_up_clip0            0.3650  0.3006
+bottom_up                  0.3650  0.3007
+two_stage                  0.3692  0.3048
+best_2D_mean_of_tuned_10   0.3719  0.3074
+direct_05                  0.3731  0.3107
+ols_blend                  0.5240  0.4587
+   parts on the final test (kW):  sub1 mean 0.054 RMSE 0.129 R2 0.76 | sub2 mean 0.062 RMSE 0.149 R2 0.66 | sub3 mean 0.384 RMSE 0.168 R2 0.89 | unmet mean 0.491 RMSE 0.146 R2 0.85
+   bottom_up        vs direct_05 (final): -3.23%  95% CI -3.92 .. -2.64
+   bottom_up_clip0  vs direct_05 (final): -3.24%  95% CI -3.93 .. -2.64
+   two_stage        vs direct_05 (final): -1.89%  95% CI -2.51 .. -1.38
+   two_stage        vs best_2D_mean_of_tuned_10 (final): -0.83%  95% CI -1.42 .. -0.29
+
+[15x4] RMSE (kW)   dev_oof rows 67,088 (= two-stage OOF rows) | final 26,204
+split                     dev_oof   final
+model                                    
+best_2D_mean_of_tuned_10   0.6698  0.5824
+bottom_up_clip0            0.6723  0.5879
+bottom_up                  0.6723  0.5881
+direct_05                  0.6764  0.5898
+two_stage                  0.6845  0.5856
+ols_blend                  0.7548  0.6608
+   parts on the final test (kW):  sub1 mean 0.054 RMSE 0.225 R2 0.27 | sub2 mean 0.062 RMSE 0.242 R2 0.09 | sub3 mean 0.384 RMSE 0.375 R2 0.45 | unmet mean 0.491 RMSE 0.240 R2 0.58
+   bottom_up        vs direct_05 (final): -0.28%  95% CI -0.80 .. +0.30
+   bottom_up_clip0  vs direct_05 (final): -0.31%  95% CI -0.85 .. +0.27
+   two_stage        vs direct_05 (final): -0.70%  95% CI -1.31 .. -0.06
+   two_stage        vs best_2D_mean_of_tuned_10 (final): +0.55%  95% CI -0.12 .. +1.22

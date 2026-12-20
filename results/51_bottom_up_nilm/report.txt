@@ -1,0 +1,64 @@
+[NILM 60 min] trained on 8,712 bins of 2007 | quality on dev after calibration: sub1 R2 0.59, sub2 R2 0.51, sub3 R2 0.82, unmet R2 0.82
+[NILM 60 min] trained on 8,712 bins of 2007 | quality on final test: sub1 R2 0.49, sub2 R2 0.48, sub3 R2 0.86, unmet R2 0.73
+
+[60x1] rows from 2008-01-01 on: 23,998 | features: main meter 91, + NILM history 56, all (real sub-meters) 203
+[60x1] RMSE (kW)
+split          dev_oof   final
+model                         
+bu_true         0.4577  0.3865
+direct_full     0.4579  0.3874
+mean_nilm       0.4732  0.4048
+bu_nilm         0.4743  0.4064
+direct_agg_nf   0.4795  0.4088
+direct_agg      0.4829  0.4091
+   best NILM model on dev_oof: mean_nilm
+   bu_nilm vs direct_agg (final): -0.65%  95% CI -1.48 .. +0.16
+   mean_nilm vs direct_agg (final): -1.06%  95% CI -1.82 .. -0.36
+   direct_agg_nf vs direct_agg (final): -0.08%  95% CI -0.91 .. +0.68
+   mean_nilm vs bu_true (final): +4.72%  95% CI +3.21 .. +6.25
+   bu_true vs direct_agg (final): -5.52%  95% CI -6.95 .. -4.00
+   gap recovered by direct_agg_nf: 2% of the benefit of real sub-meters
+   gap recovered by bu_nilm: 12% of the benefit of real sub-meters
+   gap recovered by mean_nilm: 19% of the benefit of real sub-meters
+[NILM 15 min] trained on 34,848 bins of 2007 | quality on dev after calibration: sub1 R2 0.69, sub2 R2 0.57, sub3 R2 0.81, unmet R2 0.79
+[NILM 15 min] trained on 34,848 bins of 2007 | quality on final test: sub1 R2 0.61, sub2 R2 0.53, sub3 R2 0.85, unmet R2 0.70
+
+[15x1] rows from 2008-01-01 on: 95,998 | features: main meter 115, + NILM history 64, all (real sub-meters) 259
+[15x1] RMSE (kW)
+split          dev_oof   final
+model                         
+bu_true         0.3627  0.3035
+direct_full     0.3726  0.3114
+mean_nilm       0.4085  0.3472
+bu_nilm         0.4111  0.3492
+direct_agg_nf   0.4125  0.3496
+direct_agg      0.4180  0.3543
+   best NILM model on dev_oof: mean_nilm
+   bu_nilm vs direct_agg (final): -1.42%  95% CI -2.01 .. -0.83
+   mean_nilm vs direct_agg (final): -2.00%  95% CI -2.48 .. -1.48
+   direct_agg_nf vs direct_agg (final): -1.33%  95% CI -1.80 .. -0.80
+   mean_nilm vs bu_true (final): +14.39%  95% CI +12.66 .. +16.21
+   bu_true vs direct_agg (final): -14.33%  95% CI -15.85 .. -12.80
+   gap recovered by direct_agg_nf: 9% of the benefit of real sub-meters
+   gap recovered by bu_nilm: 10% of the benefit of real sub-meters
+   gap recovered by mean_nilm: 14% of the benefit of real sub-meters
+
+[15x4] rows from 2008-01-01 on: 95,992 | features: main meter 115, + NILM history 64, all (real sub-meters) 259
+[15x4] RMSE (kW)
+split          dev_oof   final
+model                         
+direct_full     0.6827  0.5938
+bu_true         0.6887  0.5918
+mean_nilm       0.6994  0.6016
+bu_nilm         0.7021  0.6045
+direct_agg_nf   0.7047  0.6038
+direct_agg      0.7164  0.6074
+   best NILM model on dev_oof: mean_nilm
+   bu_nilm vs direct_agg (final): -0.47%  95% CI -1.11 .. +0.15
+   mean_nilm vs direct_agg (final): -0.95%  95% CI -1.47 .. -0.46
+   direct_agg_nf vs direct_agg (final): -0.59%  95% CI -1.06 .. -0.11
+   mean_nilm vs bu_true (final): +1.66%  95% CI +0.73 .. +2.47
+   bu_true vs direct_agg (final): -2.57%  95% CI -3.59 .. -1.40
+   gap recovered by direct_agg_nf: 23% of the benefit of real sub-meters
+   gap recovered by bu_nilm: 18% of the benefit of real sub-meters
+   gap recovered by mean_nilm: 37% of the benefit of real sub-meters
