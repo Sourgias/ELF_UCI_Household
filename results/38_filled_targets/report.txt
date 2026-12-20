@@ -1,0 +1,54 @@
+[15x1] dev  : filled targets 819 of 104,831 (0.78%)
+[15x1] final: filled targets 976 of 26,207 (3.72%)
+   final test, % filled per month: Feb 0.1, Mar 4.6, Apr 0.0, May 0.0, Jun 0.1, Jul 0.0, Aug 16.2, Sep 12.2, Oct 0.0
+
+[15x1] PART A  RMSE (kW): all target rows vs real rows only (filled = the filled rows alone)
+                          RMSE_all  RMSE_real  RMSE_filled_only  change_pct
+split   model                                                              
+dev_oof persistence         0.5687     0.5703            0.2223      0.2746
+        lgbm_all            0.3862     0.3871            0.1942      0.2422
+        lgbm_skip_filled    0.3866     0.3873            0.2576      0.1804
+        final_model_32      0.3739     0.3747            0.2132      0.2188
+final   persistence         0.4886     0.4977            0.0820      1.8623
+        lgbm_all            0.3107     0.3152            0.1555      1.4392
+        lgbm_skip_filled    0.3113     0.3156            0.1617      1.4024
+        final_model_32      0.2998     0.3039            0.1609      1.3672
+[15x1] PART B  skip filled vs train on all (real rows): dev_oof +0.06% | final +0.15%  95% CI -0.14 .. +0.43  -> no clear gain
+   [15x1] done in 67 s
+
+[60x1] dev  : filled targets 245 of 26,207 (0.93%)
+[60x1] final: filled targets 253 of 6,551 (3.86%)
+   final test, % filled per month: Feb 0.3, Mar 4.7, Apr 0.1, May 0.1, Jun 0.3, Jul 0.1, Aug 16.3, Sep 12.4, Oct 0.1
+
+[60x1] PART A  RMSE (kW): all target rows vs real rows only (filled = the filled rows alone)
+                          RMSE_all  RMSE_real  RMSE_filled_only  change_pct
+split   model                                                              
+dev_oof persistence         0.7022     0.7039            0.4337      0.2436
+        lgbm_all            0.4739     0.4746            0.3786      0.1426
+        lgbm_skip_filled    0.4750     0.4756            0.3829      0.1380
+        final_model_32      0.4612     0.4618            0.3782      0.1290
+final   persistence         0.5845     0.5950            0.1857      1.7899
+        lgbm_all            0.3852     0.3903            0.2235      1.3234
+        lgbm_skip_filled    0.3852     0.3902            0.2268      1.3039
+        final_model_32      0.3769     0.3820            0.2137      1.3536
+[60x1] PART B  skip filled vs train on all (real rows): dev_oof +0.22% | final -0.02%  95% CI -0.53 .. +0.54  -> no clear gain
+   [60x1] done in 31 s
+
+[15x4] dev  : filled targets 819 of 104,825 (0.78%)
+[15x4] final: filled targets 976 of 26,204 (3.72%)
+   final test, % filled per month: Feb 0.1, Mar 4.6, Apr 0.0, May 0.0, Jun 0.1, Jul 0.0, Aug 16.2, Sep 12.2, Oct 0.0
+
+[15x4] PART A  RMSE (kW): all target rows vs real rows only (filled = the filled rows alone)
+                          RMSE_all  RMSE_real  RMSE_filled_only  change_pct
+split   model                                                              
+dev_oof persistence         0.9511     0.9537            0.3864      0.2707
+        lgbm_all            0.7021     0.7036            0.4198      0.2084
+        lgbm_skip_filled    0.7036     0.7053            0.3703      0.2345
+        final_model_32      0.6889     0.6902            0.4606      0.1794
+final   persistence         0.8084     0.8234            0.1466      1.8536
+        lgbm_all            0.5898     0.5967            0.3662      1.1815
+        lgbm_skip_filled    0.5999     0.5976            0.6563     -0.3821
+        final_model_32      0.5799     0.5881            0.2973      1.4161
+[15x4] PART B  skip filled vs train on all (real rows): dev_oof +0.24% | final +0.14%  95% CI -0.18 .. +0.47  -> no clear gain
+   [15x4] done in 68 s
+

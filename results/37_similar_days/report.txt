@@ -1,0 +1,50 @@
+
+[15x1] analog coverage: dev_oof 83,864/83,864 rows | grid (dev_oof RMSE, best 5):
+config                  predictors  N  agg  dev_oof_rmse
+  15x1            P2 + time of day 50 mean        0.5251
+  15x1            P2 + time of day 25 mean        0.5261
+  15x1 P3 + time of day + day type 25 mean        0.5274
+  15x1 P3 + time of day + day type 50 mean        0.5277
+  15x1                  P1 pattern 50 mean        0.5354
+   BLW: weight of similar days chosen on dev_oof = 0.00
+
+[15x1] RMSE (kW) on common rows (dev_oof 67,736, final 26,207):
+split   dev_oof   final
+model                  
+BL50     0.4040  0.3430
+BLW      0.3631  0.2998
+K1       0.3766  0.3113
+R_lgbm   0.3770  0.3113
+SD       0.5130  0.4467
+ref32    0.3631  0.2998
+   SD     vs 32 tuned_mint_nonneg dev_oof +41.27% | final +49.01%  95% CI +45.94 .. +52.28  -> clearly WORSE
+   BL50   vs 32 tuned_mint_nonneg dev_oof +11.24% | final +14.43%  95% CI +13.15 .. +15.75  -> clearly WORSE
+   BLW    vs 32 tuned_mint_nonneg dev_oof  +0.00% | final  +0.00%  95% CI +0.00 .. +0.00  -> no clear gain
+   K1     vs R (same LightGBM)  dev_oof  -0.10% | final  -0.00%  95% CI -0.36 .. +0.37  -> no clear gain
+   error correlation of similar days with 0.68 / 0.69 (32 / LightGBM)
+   [15x1] done in 86 s
+
+[60x1] analog coverage: dev_oof 20,964/20,964 rows | grid (dev_oof RMSE, best 5):
+config                  predictors  N  agg  dev_oof_rmse
+  60x1 P3 + time of day + day type 25 mean        0.5841
+  60x1 P3 + time of day + day type 50 mean        0.5845
+  60x1            P2 + time of day 50 mean        0.5848
+  60x1            P2 + time of day 25 mean        0.5862
+  60x1 P3 + time of day + day type 10 mean        0.5963
+   BLW: weight of similar days chosen on dev_oof = 0.00
+
+[60x1] RMSE (kW) on common rows (dev_oof 16,932, final 6,551):
+split   dev_oof   final
+model                  
+BL50     0.4747  0.4102
+BLW      0.4434  0.3769
+K1       0.4633  0.3904
+R_lgbm   0.4638  0.3860
+SD       0.5627  0.4956
+ref32    0.4434  0.3769
+   SD     vs 32 tuned_mint_nonneg dev_oof +26.92% | final +31.49%  95% CI +28.66 .. +34.88  -> clearly WORSE
+   BL50   vs 32 tuned_mint_nonneg dev_oof  +7.07% | final  +8.82%  95% CI +7.51 .. +10.22  -> clearly WORSE
+   BLW    vs 32 tuned_mint_nonneg dev_oof  +0.00% | final  +0.00%  95% CI +0.00 .. +0.00  -> no clear gain
+   K1     vs R (same LightGBM)  dev_oof  -0.11% | final  +1.14%  95% CI +0.45 .. +1.87  -> clearly WORSE
+   error correlation of similar days with 0.76 / 0.75 (32 / LightGBM)
+   [60x1] done in 34 s

@@ -1,0 +1,37 @@
+config,predictors,N,agg,dev_oof_rmse
+15x1,P1 pattern,10,mean,0.553348824891904
+15x1,P1 pattern,10,median,0.5524436297493458
+15x1,P1 pattern,25,mean,0.538932843937568
+15x1,P1 pattern,25,median,0.5447108836081269
+15x1,P1 pattern,50,mean,0.5353897667758601
+15x1,P1 pattern,50,median,0.5429046641612848
+15x1,P2 + time of day,10,mean,0.5371035025091647
+15x1,P2 + time of day,10,median,0.5419529900214277
+15x1,P2 + time of day,25,mean,0.5260549639091763
+15x1,P2 + time of day,25,median,0.5370907441026751
+15x1,P2 + time of day,50,mean,0.525132744151936
+15x1,P2 + time of day,50,median,0.5390961654610964
+15x1,P3 + time of day + day type,10,mean,0.5375172037814757
+15x1,P3 + time of day + day type,10,median,0.5426077573757943
+15x1,P3 + time of day + day type,25,mean,0.5273554618834361
+15x1,P3 + time of day + day type,25,median,0.5389529183014737
+15x1,P3 + time of day + day type,50,mean,0.5277072093760555
+15x1,P3 + time of day + day type,50,median,0.542267656200844
+60x1,P1 pattern,10,mean,0.6588177339793756
+60x1,P1 pattern,10,median,0.6728482747602973
+60x1,P1 pattern,25,mean,0.639885905372078
+60x1,P1 pattern,25,median,0.658441789924282
+60x1,P1 pattern,50,mean,0.6352626387980287
+60x1,P1 pattern,50,median,0.6554006728972249
+60x1,P2 + time of day,10,mean,0.599658658457741
+60x1,P2 + time of day,10,median,0.6156342323408355
+60x1,P2 + time of day,25,mean,0.586182703192218
+60x1,P2 + time of day,25,median,0.6032705935633526
+60x1,P2 + time of day,50,mean,0.5847942247361958
+60x1,P2 + time of day,50,median,0.6011339487060371
+60x1,P3 + time of day + day type,10,mean,0.596341064337219
+60x1,P3 + time of day + day type,10,median,0.6112033546517889
+60x1,P3 + time of day + day type,25,mean,0.5841498139107036
+60x1,P3 + time of day + day type,25,median,0.599888858739861
+60x1,P3 + time of day + day type,50,mean,0.5844532374142104
+60x1,P3 + time of day + day type,50,median,0.6008551117693336
