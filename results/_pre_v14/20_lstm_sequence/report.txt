@@ -1,0 +1,28 @@
+
+[15x1] samples for all lookbacks 131,038 | dev-train 83,865 -> dev-holdout 20,966 (2009-06-27 .. 2010-01-31) | final 26,207
+split                     dev_holdout   final
+model                                        
+best_2D_mean_of_tuned_10       0.3394  0.3074
+lgbm_05                        0.3403  0.3101
+lstm_L16                       0.3982  0.3617
+lstm_L96                       0.4050  0.3612
+ols_blend                      0.4996  0.4587
+persistence                    0.5339  0.4886
+   lookback chosen on dev_holdout: lstm_L16
+   lstm_L16 vs best_2D_mean_of_tuned_10 (final): +17.69%  95% CI +15.96 .. +19.62
+   lstm_L16 vs lgbm_05 (final): +16.66%  95% CI +15.01 .. +18.52
+   lstm_L16 vs ols_blend (final): -21.13%  95% CI -22.31 .. -19.90
+
+[15x4] samples for all lookbacks 131,032 | dev-train 83,857 -> dev-holdout 20,965 (2009-06-27 .. 2010-01-31) | final 26,204
+split                     dev_holdout   final
+model                                        
+best_2D_mean_of_tuned_10       0.6217  0.5824
+lgbm_05                        0.6252  0.5884
+lstm_L96                       0.6641  0.6206
+lstm_L16                       0.6699  0.6290
+ols_blend                      0.7076  0.6608
+persistence                    0.8783  0.8084
+   lookback chosen on dev_holdout: lstm_L96
+   lstm_L96 vs best_2D_mean_of_tuned_10 (final): +6.55%  95% CI +5.69 .. +7.48
+   lstm_L96 vs lgbm_05 (final): +5.46%  95% CI +4.56 .. +6.42
+   lstm_L96 vs ols_blend (final): -6.08%  95% CI -7.41 .. -4.52

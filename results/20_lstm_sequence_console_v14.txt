@@ -1,0 +1,73 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797799821.203078  285492 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797799824.256740  285492 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+
+====================================================================================================
+20_lstm_sequence  |  configs ['60x1', '15x1', '15x4']  |  lookbacks {'15x1': [16, 96], '60x1': [24, 168], '15x4': [16, 96]}  |  LSTM 1x64  |  TensorFlow 2.21.0, Keras 3.14.1  |  elf_common v1.4
+====================================================================================================
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+      preflight: 1 epochs (best 1), 1 s, train 540 / val 60 / predict 100
+   preflight OK
+[60x1] sequences: lookback 24 bins = 24 h | channels 13 | samples 32,758 of 32,758 2D rows (dropped: window touches a gap)
+[60x1] sequences: lookback 168 bins = 168 h | channels 13 | samples 32,520 of 32,758 2D rows (dropped: window touches a gap)
+
+[60x1] samples for all lookbacks 32,520 | dev-train 20,776 -> dev-holdout 5,193 (2009-06-29 .. 2010-01-31) | final 6,551
+      [60x1] L=24 dev_holdout: 15 epochs (best 10), 13 s, train 18,699 / val 2,077 / predict 5,193
+      [60x1] L=24 final: 16 epochs (best 11), 16 s, train 23,373 / val 2,596 / predict 6,551
+      [60x1] L=168 dev_holdout: 15 epochs (best 10), 86 s, train 18,699 / val 2,077 / predict 5,193
+      [60x1] L=168 final: 16 epochs (best 11), 110 s, train 23,373 / val 2,596 / predict 6,551
+split                     dev_holdout   final
+model                                        
+best_2D_mean_of_tuned_10       0.4090  0.3798
+lgbm_05                        0.4134  0.3852
+lstm_L168                      0.4521  0.4213
+lstm_L24                       0.4526  0.4223
+ols_blend                      0.5444  0.5017
+persistence                    0.6443  0.5845
+   lookback chosen on dev_holdout: lstm_L168
+   lstm_L168 vs best_2D_mean_of_tuned_10 (final): +10.91%  95% CI +9.40 .. +12.57
+   lstm_L168 vs lgbm_05 (final): +9.37%  95% CI +7.62 .. +11.30
+   lstm_L168 vs ols_blend (final): -16.03%  95% CI -18.00 .. -14.04
+[15x1] sequences: lookback 16 bins = 4 h | channels 13 | samples 131,038 of 131,038 2D rows (dropped: window touches a gap)
+[15x1] sequences: lookback 96 bins = 24 h | channels 13 | samples 131,038 of 131,038 2D rows (dropped: window touches a gap)
+
+[15x1] samples for all lookbacks 131,038 | dev-train 83,865 -> dev-holdout 20,966 (2009-06-27 .. 2010-01-31) | final 26,207
+      [15x1] L=16 dev_holdout: 24 epochs (best 19), 53 s, train 75,479 / val 8,386 / predict 20,966
+      [15x1] L=16 final: 14 epochs (best 9), 37 s, train 94,348 / val 10,483 / predict 26,207
+      [15x1] L=96 dev_holdout: 28 epochs (best 23), 337 s, train 75,479 / val 8,386 / predict 20,966
+      [15x1] L=96 final: 14 epochs (best 9), 217 s, train 94,348 / val 10,483 / predict 26,207
+split                     dev_holdout   final
+model                                        
+best_2D_mean_of_tuned_10       0.3390  0.3076
+lgbm_05                        0.3401  0.3107
+lstm_L16                       0.3954  0.3611
+lstm_L96                       0.4014  0.3616
+ols_blend                      0.4996  0.4587
+persistence                    0.5339  0.4886
+   lookback chosen on dev_holdout: lstm_L16
+   lstm_L16 vs best_2D_mean_of_tuned_10 (final): +17.40%  95% CI +15.74 .. +19.19
+   lstm_L16 vs lgbm_05 (final): +16.22%  95% CI +14.50 .. +18.01
+   lstm_L16 vs ols_blend (final): -21.27%  95% CI -22.42 .. -20.10
+[15x4] sequences: lookback 16 bins = 4 h | channels 13 | samples 131,032 of 131,032 2D rows (dropped: window touches a gap)
+[15x4] sequences: lookback 96 bins = 24 h | channels 13 | samples 131,032 of 131,032 2D rows (dropped: window touches a gap)
+
+[15x4] samples for all lookbacks 131,032 | dev-train 83,857 -> dev-holdout 20,965 (2009-06-27 .. 2010-01-31) | final 26,204
+      [15x4] L=16 dev_holdout: 9 epochs (best 4), 20 s, train 75,472 / val 8,385 / predict 20,965
+      [15x4] L=16 final: 9 epochs (best 4), 24 s, train 94,343 / val 10,482 / predict 26,204
+      [15x4] L=96 dev_holdout: 8 epochs (best 3), 101 s, train 75,472 / val 8,385 / predict 20,965
+      [15x4] L=96 final: 8 epochs (best 3), 124 s, train 94,343 / val 10,482 / predict 26,204
+split                     dev_holdout   final
+model                                        
+best_2D_mean_of_tuned_10       0.6208  0.5828
+lgbm_05                        0.6249  0.5898
+lstm_L96                       0.6660  0.6219
+lstm_L16                       0.6674  0.6314
+ols_blend                      0.7076  0.6608
+persistence                    0.8783  0.8084
+   lookback chosen on dev_holdout: lstm_L96
+   lstm_L96 vs best_2D_mean_of_tuned_10 (final): +6.71%  95% CI +5.79 .. +7.68
+   lstm_L96 vs lgbm_05 (final): +5.45%  95% CI +4.47 .. +6.47
+   lstm_L96 vs ols_blend (final): -5.88%  95% CI -7.21 .. -4.29
+
+Saved in C:\Users\User\Documents\Σπουδές\ELF_UCI_Household\results\20_lstm_sequence  |  leaderboard updated

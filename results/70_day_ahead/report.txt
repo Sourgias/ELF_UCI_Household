@@ -1,0 +1,29 @@
+rows (day x hour) 32,494 | days 1,354 | features 214 (+ 5 weather) | 1 s
+
+RMSE (kW) of the 24 hours of the next day, on common rows (dev_oof 20,735, final 6,551)
+split            dev_oof   final
+model                           
+lgbm_wx_oracle    0.6912  0.5728
+lgbm              0.6918  0.5747
+similar_days      0.7311  0.6374
+mean_4_weekdays   0.7604  0.6656
+last_week         0.9320  0.8113
+yesterday         0.9756  0.7717
+
+final test, all metrics
+                   MAE   RMSE     R2  CVRMSE_pct  NRMSE_pct
+model                                                      
+lgbm             0.419  0.575  0.382      58.017     11.623
+lgbm_wx_oracle   0.418  0.573  0.386      57.823     11.584
+yesterday        0.520  0.772 -0.114      77.901     15.606
+last_week        0.567  0.811 -0.232      81.900     16.408
+mean_4_weekdays  0.484  0.666  0.171      67.186     13.460
+similar_days     0.463  0.637  0.240      64.347     12.891
+
+best on dev_oof: lgbm_wx_oracle
+   lgbm             vs lgbm_wx_oracle:  +0.33%  95% CI -0.42 .. +1.27
+   similar_days     vs lgbm_wx_oracle: +11.28%  95% CI +8.32 .. +14.64
+   mean_4_weekdays  vs lgbm_wx_oracle: +16.19%  95% CI +13.12 .. +19.56
+   last_week        vs lgbm_wx_oracle: +41.64%  95% CI +36.24 .. +47.34
+   yesterday        vs lgbm_wx_oracle: +34.72%  95% CI +29.17 .. +40.12
+   weather (measured, upper bound) vs no weather: -0.33%  95% CI -1.25 .. +0.42

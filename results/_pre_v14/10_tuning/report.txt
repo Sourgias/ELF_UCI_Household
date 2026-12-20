@@ -1,0 +1,60 @@
+   [15x1] lgbm: 14 trials (+14 now) | tuning RMSE default 0.3581 -> best 0.3565 (trial 11) | trees 2715 | {'learning_rate': 0.010218641117963324, 'num_leaves': 38, 'min_child_samples': 10, 'subsample': 0.6938137307743037, 'colsample_bytree': 0.8231759311136464, 'reg_lambda': 0.0013025833421662987, 'reg_alpha': 1.0317012672538695}
+   [15x1] catboost: 2 trials (+2 now) | tuning RMSE default 0.3556 -> best 0.3556 (trial 0) | trees 862 | {'learning_rate': 0.08, 'depth': 8, 'l2_leaf_reg': 3.0, 'random_strength': 1.0, 'subsample': 0.8}
+   [15x1] xgb: 12 trials (+12 now) | tuning RMSE default 0.3611 -> best 0.3579 (trial 5) | trees 2097 | {'learning_rate': 0.011615865989246453, 'max_depth': 10, 'min_child_weight': 85.3618986286683, 'subsample': 0.9041986740582306, 'colsample_bytree': 0.5132296384213595, 'reg_lambda': 0.002737095165771331, 'reg_alpha': 0.5456725485601477, 'gamma': 0.005762487216478602}
+   [15x1] extratrees: 16 trials (+16 now) | tuning RMSE default 0.3857 -> best 0.3824 (trial 15) | trees 300 | {'max_features': 0.9603623141879847, 'min_samples_leaf': 4, 'max_depth': 25}
+
+[15x1] RMSE (kW)
+split             dev_oof   final
+model                            
+mean_of_tuned      0.3841  0.3074
+xgb_tuned          0.3878  0.3089
+catboost_tuned     0.3842  0.3092
+lgbm_tuned         0.3842  0.3098
+lgbm_05_untuned    0.3877  0.3101
+extratrees_tuned   0.4061  0.3202
+ols_blend          0.5357  0.4587
+   lgbm_tuned         vs lgbm_05_untuned (final): -0.10%  95% CI -0.40 .. +0.21
+   catboost_tuned     vs lgbm_05_untuned (final): -0.30%  95% CI -0.86 .. +0.23
+   xgb_tuned          vs lgbm_05_untuned (final): -0.37%  95% CI -0.76 .. +0.00
+   extratrees_tuned   vs lgbm_05_untuned (final): +3.25%  95% CI +2.44 .. +4.14
+   mean_of_tuned      vs lgbm_05_untuned (final): -0.87%  95% CI -1.27 .. -0.48
+   [60x1] lgbm: 60 trials (+60 now) | tuning RMSE default 0.4343 -> best 0.4314 (trial 51) | trees 1118 | {'learning_rate': 0.010850555536340076, 'num_leaves': 57, 'min_child_samples': 29, 'subsample': 0.8876715740852482, 'colsample_bytree': 0.3745111299774405, 'reg_lambda': 2.6370166421517154, 'reg_alpha': 6.209454106370174}
+   [60x1] catboost: 4 trials (+4 now) | tuning RMSE default 0.4362 -> best 0.4339 (trial 3) | trees 1945 | {'learning_rate': 0.02097077545038924, 'depth': 10, 'l2_leaf_reg': 16.967533607196547, 'random_strength': 0.00610149136730271, 'subsample': 0.5909124836035503}
+   [60x1] xgb: 31 trials (+31 now) | tuning RMSE default 0.4374 -> best 0.4321 (trial 27) | trees 1271 | {'learning_rate': 0.01010805028498104, 'max_depth': 6, 'min_child_weight': 19.44548728632511, 'subsample': 0.7201219900800487, 'colsample_bytree': 0.43339925595001894, 'reg_lambda': 0.0037316430444186252, 'reg_alpha': 1.7044305028849986, 'gamma': 0.007298713887342535}
+   [60x1] extratrees: 40 trials (+40 now) | tuning RMSE default 0.4422 -> best 0.4398 (trial 32) | trees 300 | {'max_features': 0.8152529151949977, 'min_samples_leaf': 4, 'max_depth': 25}
+
+[60x1] RMSE (kW)
+split             dev_oof   final
+model                            
+mean_of_tuned      0.4674  0.3808
+lgbm_tuned         0.4686  0.3820
+xgb_tuned          0.4691  0.3830
+lgbm_05_untuned    0.4754  0.3841
+catboost_tuned     0.4728  0.3846
+extratrees_tuned   0.4765  0.3866
+ols_blend          0.6014  0.5017
+   lgbm_tuned         vs lgbm_05_untuned (final): -0.53%  95% CI -1.14 .. +0.02
+   catboost_tuned     vs lgbm_05_untuned (final): +0.14%  95% CI -0.61 .. +0.88
+   xgb_tuned          vs lgbm_05_untuned (final): -0.29%  95% CI -0.87 .. +0.28
+   extratrees_tuned   vs lgbm_05_untuned (final): +0.66%  95% CI -0.40 .. +1.65
+   mean_of_tuned      vs lgbm_05_untuned (final): -0.84%  95% CI -1.49 .. -0.21
+   [15x4] lgbm: 23 trials (+23 now) | tuning RMSE default 0.6567 -> best 0.6535 (trial 22) | trees 701 | {'learning_rate': 0.011935024542356652, 'num_leaves': 192, 'min_child_samples': 18, 'subsample': 0.5840524760033928, 'colsample_bytree': 0.7769473819525141, 'reg_lambda': 24.819058527241825, 'reg_alpha': 0.25197054625499515}
+   [15x4] catboost: 4 trials (+4 now) | tuning RMSE default 0.6544 -> best 0.6533 (trial 1) | trees 743 | {'learning_rate': 0.047377279007281566, 'depth': 10, 'l2_leaf_reg': 12.057126287443763, 'random_strength': 0.16383993835282307, 'subsample': 0.5780093202212182}
+   [15x4] xgb: 16 trials (+16 now) | tuning RMSE default 0.6581 -> best 0.6534 (trial 9) | trees 666 | {'learning_rate': 0.01909565280104538, 'max_depth': 7, 'min_child_weight': 1.9135880487692298, 'subsample': 0.9010984903770198, 'colsample_bytree': 0.35218545057583955, 'reg_lambda': 26.20670861087006, 'reg_alpha': 1.2273800987852967, 'gamma': 0.0006235377135673159}
+   [15x4] extratrees: 16 trials (+16 now) | tuning RMSE default 0.6692 -> best 0.6662 (trial 12) | trees 300 | {'max_features': 0.9881419718303063, 'min_samples_leaf': 12, 'max_depth': 25}
+
+[15x4] RMSE (kW)
+split             dev_oof   final
+model                            
+mean_of_tuned      0.6951  0.5824
+lgbm_tuned         0.7014  0.5847
+xgb_tuned          0.6997  0.5857
+extratrees_tuned   0.7025  0.5879
+catboost_tuned     0.6989  0.5882
+lgbm_05_untuned    0.7020  0.5884
+ols_blend          0.7777  0.6608
+   lgbm_tuned         vs lgbm_05_untuned (final): -0.63%  95% CI -1.00 .. -0.34
+   catboost_tuned     vs lgbm_05_untuned (final): -0.04%  95% CI -0.52 .. +0.45
+   xgb_tuned          vs lgbm_05_untuned (final): -0.46%  95% CI -0.80 .. -0.13
+   extratrees_tuned   vs lgbm_05_untuned (final): -0.09%  95% CI -0.68 .. +0.44
+   mean_of_tuned      vs lgbm_05_untuned (final): -1.02%  95% CI -1.40 .. -0.69

@@ -1,0 +1,114 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797800978.479562  266820 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797800980.510978  266820 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+
+====================================================================================================
+21_lstm_hybrid  |  configs ['60x1', '15x1', '15x4']  |  lookback {'15x1': 16, '60x1': 24, '15x4': 96}  |  variants ['seq', 'seq_delta', 'seq_static', 'seq_static_delta']  |  seeds [42, 7]  |  TensorFlow 2.21.0, Keras 3.14.1
+====================================================================================================
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+      preflight seq: 1 epochs (best 1), 1 s
+      preflight seq_static_delta: 1 epochs (best 1), 1 s
+   preflight OK
+[60x1] sequences: lookback 24 bins = 24 h | channels 13 | samples 32,758 of 32,758 2D rows (dropped: window touches a gap)
+
+[60x1] lookback 24 | samples 32,520 | dev-train 20,776 -> dev-holdout 5,193 | final 6,551 | static features ['ex_ga_lag_1d', 'ex_ga_lag_2d', 'ex_ga_lag_7d', 'ex_s3_lag_1d', 'ex_um_lag_1d', 'Is_Holiday', 'Is_Weekend', 'target_tod_sin', 'target_tod_cos', 'target_dow_sin', 'target_dow_cos']
+WARNING:tensorflow:5 out of the last 9 calls to <function TensorFlowTrainer._make_function.<locals>.multi_step_on_iterator at 0x00000275824DD6C0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+      [60x1] seq dev_holdout seed 42: 15 epochs (best 10), 13 s
+      [60x1] seq dev_holdout seed 7: 12 epochs (best 7), 10 s
+      [60x1] seq_delta dev_holdout seed 42: 18 epochs (best 13), 15 s
+      [60x1] seq_delta dev_holdout seed 7: 24 epochs (best 19), 19 s
+      [60x1] seq_static dev_holdout seed 42: 15 epochs (best 10), 13 s
+      [60x1] seq_static dev_holdout seed 7: 24 epochs (best 19), 19 s
+      [60x1] seq_static_delta dev_holdout seed 42: 18 epochs (best 13), 16 s
+      [60x1] seq_static_delta dev_holdout seed 7: 15 epochs (best 10), 13 s
+      [60x1] seq final seed 42: 16 epochs (best 11), 16 s
+      [60x1] seq final seed 7: 19 epochs (best 14), 19 s
+      [60x1] seq_delta final seed 42: 16 epochs (best 11), 16 s
+      [60x1] seq_delta final seed 7: 20 epochs (best 15), 20 s
+      [60x1] seq_static final seed 42: 16 epochs (best 11), 17 s
+      [60x1] seq_static final seed 7: 15 epochs (best 10), 15 s
+      [60x1] seq_static_delta final seed 42: 19 epochs (best 14), 20 s
+      [60x1] seq_static_delta final seed 7: 20 epochs (best 15), 20 s
+split                     dev_holdout   final
+model                                        
+best_2D_mean_of_tuned_10       0.4090  0.3798
+lgbm_05                        0.4134  0.3852
+lstm_seq_delta                 0.4400  0.4177
+lstm_seq_static                0.4420  0.4159
+lstm_seq_static_delta          0.4428  0.4158
+lstm_seq                       0.4482  0.4158
+lstm_20                        0.4526  0.4223
+ols_blend                      0.5444  0.5017
+   best variant on dev_holdout: lstm_seq_delta
+   lstm_seq_delta vs lstm_seq (final): +0.45%  95% CI -0.18 .. +1.12
+   lstm_seq_delta vs best_2D_mean_of_tuned_10 (final): +9.97%  95% CI +8.48 .. +11.57
+   lstm_seq_delta vs lgbm_05 (final): +8.45%  95% CI +6.79 .. +10.26
+[15x1] sequences: lookback 16 bins = 4 h | channels 13 | samples 131,038 of 131,038 2D rows (dropped: window touches a gap)
+
+[15x1] lookback 16 | samples 130,080 | dev-train 83,099 -> dev-holdout 20,774 | final 26,207 | static features ['ex_ga_lag_1d', 'ex_ga_lag_2d', 'ex_ga_lag_7d', 'ex_s3_lag_1d', 'ex_um_lag_1d', 'Is_Holiday', 'Is_Weekend', 'target_tod_sin', 'target_tod_cos', 'target_dow_sin', 'target_dow_cos']
+      [15x1] seq dev_holdout seed 42: 27 epochs (best 22), 55 s
+      [15x1] seq dev_holdout seed 7: 31 epochs (best 26), 62 s
+      [15x1] seq_delta dev_holdout seed 42: 27 epochs (best 22), 55 s
+      [15x1] seq_delta dev_holdout seed 7: 27 epochs (best 22), 60 s
+      [15x1] seq_static dev_holdout seed 42: 29 epochs (best 24), 66 s
+      [15x1] seq_static dev_holdout seed 7: 27 epochs (best 22), 62 s
+      [15x1] seq_static_delta dev_holdout seed 42: 18 epochs (best 13), 41 s
+      [15x1] seq_static_delta dev_holdout seed 7: 28 epochs (best 23), 63 s
+      [15x1] seq final seed 42: 15 epochs (best 10), 43 s
+      [15x1] seq final seed 7: 14 epochs (best 9), 39 s
+      [15x1] seq_delta final seed 42: 14 epochs (best 9), 39 s
+      [15x1] seq_delta final seed 7: 14 epochs (best 9), 39 s
+      [15x1] seq_static final seed 42: 14 epochs (best 9), 43 s
+      [15x1] seq_static final seed 7: 18 epochs (best 13), 52 s
+      [15x1] seq_static_delta final seed 42: 14 epochs (best 9), 41 s
+      [15x1] seq_static_delta final seed 7: 19 epochs (best 14), 57 s
+split                     dev_holdout   final
+model                                        
+best_2D_mean_of_tuned_10       0.3396  0.3076
+lgbm_05                        0.3407  0.3107
+lstm_seq_static_delta          0.3871  0.3507
+lstm_seq_static                0.3932  0.3562
+lstm_seq                       0.3953  0.3576
+lstm_20                        0.3957  0.3611
+lstm_seq_delta                 0.3959  0.3535
+ols_blend                      0.5002  0.4587
+   best variant on dev_holdout: lstm_seq_static_delta
+   lstm_seq_static_delta vs lstm_seq (final): -1.94%  95% CI -2.52 .. -1.35
+   lstm_seq_static_delta vs best_2D_mean_of_tuned_10 (final): +14.01%  95% CI +12.68 .. +15.41
+   lstm_seq_static_delta vs lgbm_05 (final): +12.86%  95% CI +11.44 .. +14.33
+[15x4] sequences: lookback 96 bins = 24 h | channels 13 | samples 131,032 of 131,032 2D rows (dropped: window touches a gap)
+
+[15x4] lookback 96 | samples 130,080 | dev-train 83,096 -> dev-holdout 20,774 | final 26,204 | static features ['ex_ga_lag_1d', 'ex_ga_lag_2d', 'ex_ga_lag_7d', 'ex_s3_lag_1d', 'ex_um_lag_1d', 'Is_Holiday', 'Is_Weekend', 'target_tod_sin', 'target_tod_cos', 'target_dow_sin', 'target_dow_cos']
+      [15x4] seq dev_holdout seed 42: 7 epochs (best 2), 98 s
+      [15x4] seq dev_holdout seed 7: 7 epochs (best 2), 101 s
+      [15x4] seq_delta dev_holdout seed 42: 7 epochs (best 2), 99 s
+      [15x4] seq_delta dev_holdout seed 7: 7 epochs (best 2), 99 s
+      [15x4] seq_static dev_holdout seed 42: 7 epochs (best 2), 100 s
+      [15x4] seq_static dev_holdout seed 7: 8 epochs (best 3), 112 s
+      [15x4] seq_static_delta dev_holdout seed 42: 7 epochs (best 2), 105 s
+      [15x4] seq_static_delta dev_holdout seed 7: 7 epochs (best 2), 102 s
+      [15x4] seq final seed 42: 9 epochs (best 4), 160 s
+      [15x4] seq final seed 7: 10 epochs (best 5), 173 s
+      [15x4] seq_delta final seed 42: 9 epochs (best 4), 154 s
+      [15x4] seq_delta final seed 7: 8 epochs (best 3), 138 s
+      [15x4] seq_static final seed 42: 9 epochs (best 4), 158 s
+      [15x4] seq_static final seed 7: 8 epochs (best 3), 139 s
+      [15x4] seq_static_delta final seed 42: 9 epochs (best 4), 164 s
+      [15x4] seq_static_delta final seed 7: 9 epochs (best 4), 161 s
+split                     dev_holdout   final
+model                                        
+best_2D_mean_of_tuned_10       0.6213  0.5828
+lgbm_05                        0.6255  0.5898
+lstm_seq_static_delta          0.6493  0.6064
+lstm_seq_static                0.6557  0.6115
+lstm_seq_delta                 0.6591  0.6149
+lstm_seq                       0.6628  0.6152
+lstm_20                        0.6668  0.6219
+ols_blend                      0.7085  0.6608
+   best variant on dev_holdout: lstm_seq_static_delta
+   lstm_seq_static_delta vs lstm_seq (final): -1.44%  95% CI -2.15 .. -0.84
+   lstm_seq_static_delta vs best_2D_mean_of_tuned_10 (final): +4.04%  95% CI +3.26 .. +4.85
+   lstm_seq_static_delta vs lgbm_05 (final): +2.82%  95% CI +1.86 .. +3.77
+
+Saved in C:\Users\User\Documents\Σπουδές\ELF_UCI_Household\results\21_lstm_hybrid  |  leaderboard updated

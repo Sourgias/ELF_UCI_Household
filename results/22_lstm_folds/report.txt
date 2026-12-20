@@ -1,0 +1,22 @@
+
+[60x1] RMSE (kW), lookback 24
+split        dev_oof   final
+model                       
+blend_50_50   0.4759  0.3902
+lgbm          0.4739  0.3852
+lstm          0.5087  0.4188
+   lstm         vs LightGBM (final): +8.73%  95% CI +7.02 .. +10.64
+   blend_50_50  vs LightGBM (final): +1.30%  95% CI +0.47 .. +2.20
+   error correlation LSTM vs LightGBM (final): 0.889
+   [60x1] done in 78 s
+
+[15x1] RMSE (kW), lookback 16
+split        dev_oof   final
+model                       
+blend_50_50   0.3963  0.3230
+lgbm          0.3862  0.3107
+lstm          0.4336  0.3610
+   lstm         vs LightGBM (final): +16.18%  95% CI +14.47 .. +17.97
+   blend_50_50  vs LightGBM (final): +3.97%  95% CI +3.26 .. +4.73
+   error correlation LSTM vs LightGBM (final): 0.850
+   [15x1] done in 199 s

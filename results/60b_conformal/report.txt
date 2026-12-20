@@ -1,0 +1,28 @@
+
+[15x1] 80% interval: coverage (target 80%), width (kW), interval score (lower = better)
+                                 n  coverage_pct  width_kW  interval_score
+check              variant                                                
+dev check (fold 4) raw       20966       75.6224    0.5698          1.0306
+                   cqr       20966       82.0090    0.6090          1.0289
+                   cqr_hour  20966       81.8754    0.6127          1.0294
+final test         raw       26207       74.6594    0.5104          0.9313
+                   cqr       26207       81.0051    0.5461          0.9280
+                   cqr_hour  26207       81.0699    0.5479          0.9289
+   dev check (fold 4)   calibrated (78-82%): cqr_hour
+   final test           calibrated (78-82%): cqr, cqr_hour
+   Qhat (one value, from all dev_oof): +0.0179 kW  (> 0 = the interval is widened on each side)
+   [15x1] done in 69 s
+
+[60x1] 80% interval: coverage (target 80%), width (kW), interval score (lower = better)
+                                n  coverage_pct  width_kW  interval_score
+check              variant                                               
+dev check (fold 4) raw       5241       77.2372    0.8438          1.3034
+                   cqr       5241       85.7470    0.9247          1.3118
+                   cqr_hour  5241       85.3081    0.9776          1.3268
+final test         raw       6551       72.9965    0.7746          1.2462
+                   cqr       6551       80.7816    0.8346          1.2382
+                   cqr_hour  6551       81.1021    0.8740          1.2483
+   dev check (fold 4)   calibrated (78-82%): none
+   final test           calibrated (78-82%): cqr, cqr_hour
+   Qhat (one value, from all dev_oof): +0.0300 kW  (> 0 = the interval is widened on each side)
+   [60x1] done in 30 s

@@ -1,0 +1,42 @@
+
+[15x1] RMSE (kW)
+split         dev_oof   final
+model                        
+direct         0.3862  0.3107
+G2_sub3        0.3850  0.3056
+G3_sub3_sub1   0.3789  0.3026
+G3_sub3_sub2   0.3805  0.3027
+G4_all         0.3772  0.3007
+   G2_sub3       vs direct: -1.64%  95% CI -2.22 .. -1.11  | closes  50.8% of the direct -> G4_all gap
+   G3_sub3_sub1  vs direct: -2.60%  95% CI -3.29 .. -2.05  | closes  80.5% of the direct -> G4_all gap
+   G3_sub3_sub2  vs direct: -2.56%  95% CI -3.17 .. -1.96  | closes  79.2% of the direct -> G4_all gap
+   G4_all        vs direct: -3.23%  95% CI -3.92 .. -2.64  | closes 100.0% of the direct -> G4_all gap
+   [15x1] done in 261 s
+
+[60x1] RMSE (kW)
+split         dev_oof   final
+model                        
+direct         0.4739  0.3852
+G2_sub3        0.4713  0.3831
+G3_sub3_sub1   0.4680  0.3800
+G3_sub3_sub2   0.4700  0.3826
+G4_all         0.4680  0.3804
+   G2_sub3       vs direct: -0.53%  95% CI -1.41 .. +0.32  | closes  42.5% of the direct -> G4_all gap
+   G3_sub3_sub1  vs direct: -1.34%  95% CI -2.29 .. -0.49  | closes 107.5% of the direct -> G4_all gap
+   G3_sub3_sub2  vs direct: -0.67%  95% CI -1.49 .. +0.15  | closes  53.4% of the direct -> G4_all gap
+   G4_all        vs direct: -1.25%  95% CI -2.20 .. -0.34  | closes 100.0% of the direct -> G4_all gap
+   [60x1] done in 121 s
+
+[15x4] RMSE (kW)
+split         dev_oof   final
+model                        
+direct         0.7021  0.5898
+G2_sub3        0.7014  0.5896
+G3_sub3_sub1   0.6987  0.5880
+G3_sub3_sub2   0.7001  0.5897
+G4_all         0.6989  0.5881
+   G2_sub3       vs direct: -0.03%  95% CI -0.47 .. +0.43  | closes   9.4% of the direct -> G4_all gap
+   G3_sub3_sub1  vs direct: -0.30%  95% CI -0.81 .. +0.22  | closes 106.9% of the direct -> G4_all gap
+   G3_sub3_sub2  vs direct: -0.01%  95% CI -0.50 .. +0.52  | closes   2.0% of the direct -> G4_all gap
+   G4_all        vs direct: -0.28%  95% CI -0.80 .. +0.30  | closes 100.0% of the direct -> G4_all gap
+   [15x4] done in 242 s

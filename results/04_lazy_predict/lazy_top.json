@@ -4,8 +4,8 @@
   "LGBMRegressor",
   "HistGradientBoostingRegressor",
   "ExtraTreesRegressor",
-  "RandomForestRegressor",
   "XGBRegressor",
+  "RandomForestRegressor",
   "BayesianRidge",
   "RidgeCV",
   "Ridge",
@@ -13,10 +13,9 @@
   "OrthogonalMatchingPursuit",
   "LassoLarsIC",
   "HuberRegressor",
-  "SGDRegressor",
   "LinearSVR",
-  "TweedieRegressor",
-  "PLSRegression"
+  "SGDRegressor",
+  "TweedieRegressor"
  ],
  "60x1": [
   "HistGradientBoostingRegressor",
@@ -34,7 +33,6 @@
   "TweedieRegressor",
   "LinearSVR",
   "LassoLarsIC",
-  "PLSRegression",
   "PoissonRegressor"
  ]
 }

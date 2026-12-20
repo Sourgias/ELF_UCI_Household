@@ -1,67 +1,65 @@
 
 [15x1] screen-train 30,000 rows (2008-07-17 .. 2009-06-27) | screen-valid 20,967 rows (2009-06-27 .. 2010-01-31) | features 259
-   lazypredict did not run (FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\User\\Desktop\\Energy Load Forecasting\\Datasets\\household_power_consumption.txt') -> own loop over scikit-learn regressors
+   lazypredict 0.4.0 (models passed as classes): 26 models in 874 s
                         model   RMSE    MAE      R2  CVRMSE_pct  skill_vs_persistence  skill_vs_ols_blend  seconds
-            CatBoostRegressor 0.3468 0.2063  0.8668     32.5295                0.3505              0.3090  14.0000
-                LGBMRegressor 0.3520 0.2043  0.8628     33.0242                0.3406              0.2985   1.6000
-HistGradientBoostingRegressor 0.3555 0.2080  0.8601     33.3484                0.3342              0.2916   2.4000
-          ExtraTreesRegressor 0.3789 0.2363  0.8410     35.5430                0.2903              0.2449  18.6000
-        RandomForestRegressor 0.3897 0.2425  0.8319     36.5539                0.2702              0.2235  75.5000
-                 XGBRegressor 0.3925 0.2437  0.8294     36.8222                0.2648              0.2178   2.1000
-                BayesianRidge 0.4035 0.2439  0.8197     37.8484                0.2443              0.1960   1.0000
-                      RidgeCV 0.4039 0.2441  0.8194     37.8851                0.2436              0.1952   1.1000
-                        Ridge 0.4040 0.2442  0.8193     37.8948                0.2434              0.1950   0.7000
-             LinearRegression 0.4041 0.2443  0.8192     37.9105                0.2431              0.1947   0.9000
-    OrthogonalMatchingPursuit 0.4077 0.2462  0.8160     38.2448                0.2364              0.1876   0.7000
-                  LassoLarsIC 0.4087 0.2437  0.8150     38.3384                0.2345              0.1856   0.8000
-               HuberRegressor 0.4124 0.2238  0.8117     38.6875                0.2276              0.1781   4.2000
-                 SGDRegressor 0.4295 0.2786  0.7957     40.2905                0.1955              0.1441   0.9000
-                    LinearSVR 0.4346 0.2617  0.7909     40.7667                0.1860              0.1340  21.0000
-             TweedieRegressor 0.4383 0.2802  0.7872     41.1195                0.1790              0.1265   0.7000
-                PLSRegression 0.4983 0.3182  0.7250     46.7473                0.0666              0.0069   0.7000
+            CatBoostRegressor 0.3459 0.2047  0.8675     32.4472                0.3522              0.3107  11.6000
+                LGBMRegressor 0.3515 0.2058  0.8632     32.9697                0.3417              0.2996   1.1000
+HistGradientBoostingRegressor 0.3549 0.2059  0.8605     33.2908                0.3353              0.2928   1.7000
+          ExtraTreesRegressor 0.3772 0.2332  0.8424     35.3862                0.2935              0.2483 157.1000
+                 XGBRegressor 0.3821 0.2347  0.8384     35.8406                0.2844              0.2386   1.4000
+        RandomForestRegressor 0.3898 0.2442  0.8318     36.5657                0.2699              0.2232 655.4000
+                BayesianRidge 0.4034 0.2441  0.8198     37.8437                0.2444              0.1961   0.6000
+                      RidgeCV 0.4038 0.2443  0.8194     37.8812                0.2437              0.1953   0.8000
+                        Ridge 0.4039 0.2444  0.8193     37.8906                0.2435              0.1951   0.4000
+             LinearRegression 0.4041 0.2445  0.8192     37.9065                0.2431              0.1947   0.5000
+    OrthogonalMatchingPursuit 0.4077 0.2454  0.8160     38.2418                0.2365              0.1876   0.3000
+                  LassoLarsIC 0.4111 0.2460  0.8128     38.5682                0.2299              0.1807   0.7000
+               HuberRegressor 0.4123 0.2238  0.8118     38.6736                0.2278              0.1784   3.5000
+                    LinearSVR 0.4283 0.2468  0.7969     40.1779                0.1978              0.1465  18.9000
+                 SGDRegressor 0.4295 0.2785  0.7957     40.2941                0.1955              0.1440   0.5000
+             TweedieRegressor 0.4382 0.2806  0.7874     41.1066                0.1793              0.1268   0.3000
                 REF ols_blend 0.5018 0.3143  0.7212     47.0734                0.0601              0.0000   0.0000
-   PassiveAggressiveRegressor 0.5185 0.3544  0.7023     48.6434                0.0288             -0.0334   0.9000
-             PoissonRegressor 0.5251 0.3503  0.6947     49.2597                0.0165             -0.0464   0.7000
+   PassiveAggressiveRegressor 0.5212 0.3562  0.6991     48.8973                0.0237             -0.0387   0.4000
+             PoissonRegressor 0.5252 0.3500  0.6945     49.2695                0.0163             -0.0467   0.3000
               REF persistence 0.5339 0.3074  0.6844     50.0845                0.0000             -0.0640   0.0000
-        DecisionTreeRegressor 0.6185 0.3634  0.5764     58.0194               -0.1584             -0.2325  12.6000
-           ExtraTreeRegressor 0.6316 0.3678  0.5583     59.2499               -0.1830             -0.2587   2.4000
-               GammaRegressor 0.6959 0.3650  0.4637     65.2820               -0.3034             -0.3868   0.7000
-                   ElasticNet 0.7129 0.5681  0.4371     66.8810               -0.3354             -0.4208   1.1000
-               DummyRegressor 0.9539 0.7829 -0.0076     89.4849               -0.7867             -0.9010   0.6000
-                        Lasso 0.9539 0.7829 -0.0076     89.4849               -0.7867             -0.9010   0.7000
-                    LassoLars 0.9539 0.7829 -0.0076     89.4849               -0.7867             -0.9010   0.7000
+           ExtraTreeRegressor 0.6022 0.3484  0.5985     56.4882               -0.1279             -0.2000   1.9000
+        DecisionTreeRegressor 0.6391 0.3781  0.5478     59.9486               -0.1970             -0.2735  11.1000
+               GammaRegressor 0.6970 0.3651  0.4620     65.3890               -0.3056             -0.3891   0.3000
+                   ElasticNet 0.7129 0.5681  0.4371     66.8810               -0.3354             -0.4208   0.7000
+                    LassoLars 0.9539 0.7829 -0.0076     89.4849               -0.7867             -0.9010   0.3000
+                        Lasso 0.9539 0.7829 -0.0076     89.4849               -0.7867             -0.9010   0.4000
+               DummyRegressor 0.9539 0.7829 -0.0076     89.4849               -0.7867             -0.9010   0.3000
    diverged with default settings (left out): ['Lars']
-   models better than ols_blend: 17 of 27  -> ['CatBoostRegressor', 'LGBMRegressor', 'HistGradientBoostingRegressor', 'ExtraTreesRegressor', 'RandomForestRegressor', 'XGBRegressor', 'BayesianRidge', 'RidgeCV', 'Ridge', 'LinearRegression']
+   models better than ols_blend: 16 of 26  -> ['CatBoostRegressor', 'LGBMRegressor', 'HistGradientBoostingRegressor', 'ExtraTreesRegressor', 'XGBRegressor', 'RandomForestRegressor', 'BayesianRidge', 'RidgeCV', 'Ridge', 'LinearRegression']
 
 [60x1] screen-train 20,965 rows (2007-01-03 .. 2009-06-27) | screen-valid 5,242 rows (2009-06-27 .. 2010-01-31) | features 203
-   lazypredict did not run (FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\User\\Desktop\\Energy Load Forecasting\\Datasets\\household_power_consumption.txt') -> own loop over scikit-learn regressors
+   lazypredict 0.4.0 (models passed as classes): 26 models in 395 s
                         model   RMSE    MAE      R2  CVRMSE_pct  skill_vs_persistence  skill_vs_ols_blend  seconds
-HistGradientBoostingRegressor 0.4186 0.2754  0.7635     39.2762                0.3493              0.2300   1.0000
-                LGBMRegressor 0.4218 0.2800  0.7599     39.5735                0.3444              0.2241   1.0000
-            CatBoostRegressor 0.4232 0.2875  0.7583     39.7092                0.3422              0.2215   9.6000
-          ExtraTreesRegressor 0.4287 0.2956  0.7520     40.2197                0.3337              0.2115   9.1000
-        RandomForestRegressor 0.4413 0.3062  0.7372     41.4062                0.3141              0.1882  32.0000
-                 XGBRegressor 0.4581 0.3123  0.7168     42.9797                0.2880              0.1573   1.3000
-                BayesianRidge 0.4623 0.3271  0.7115     43.3780                0.2814              0.1495   0.5000
-                      RidgeCV 0.4630 0.3276  0.7108     43.4357                0.2804              0.1484   0.6000
-             LinearRegression 0.4630 0.3277  0.7107     43.4394                0.2804              0.1483   0.5000
-                        Ridge 0.4630 0.3277  0.7107     43.4422                0.2803              0.1483   0.4000
-               HuberRegressor 0.4659 0.3093  0.7071     43.7103                0.2759              0.1430   2.6000
-    OrthogonalMatchingPursuit 0.4699 0.3357  0.7021     44.0831                0.2697              0.1357   0.4000
-             TweedieRegressor 0.4842 0.3536  0.6836     45.4318                0.2474              0.1093   0.3000
-                    LinearSVR 0.4889 0.3164  0.6774     45.8694                0.2401              0.1007  11.1000
-                  LassoLarsIC 0.4893 0.3637  0.6769     45.9080                0.2395              0.0999   0.5000
-                PLSRegression 0.5225 0.3773  0.6316     49.0241                0.1879              0.0388   0.4000
-             PoissonRegressor 0.5274 0.3949  0.6247     49.4772                0.1804              0.0300   0.3000
+HistGradientBoostingRegressor 0.4182 0.2758  0.7640     39.2355                0.3500              0.2308   1.0000
+                LGBMRegressor 0.4192 0.2749  0.7629     39.3258                0.3485              0.2290   0.7000
+            CatBoostRegressor 0.4193 0.2842  0.7628     39.3385                0.3483              0.2287   8.3000
+          ExtraTreesRegressor 0.4264 0.2937  0.7546     40.0076                0.3372              0.2156  78.1000
+        RandomForestRegressor 0.4402 0.3030  0.7385     41.3039                0.3158              0.1902 286.1000
+                 XGBRegressor 0.4585 0.3128  0.7163     43.0162                0.2874              0.1566   0.9000
+                BayesianRidge 0.4624 0.3281  0.7115     43.3811                0.2813              0.1495   0.3000
+                      RidgeCV 0.4630 0.3287  0.7107     43.4399                0.2804              0.1483   0.3000
+             LinearRegression 0.4631 0.3286  0.7107     43.4439                0.2803              0.1482   0.2000
+                        Ridge 0.4631 0.3287  0.7106     43.4465                0.2803              0.1482   0.2000
+               HuberRegressor 0.4649 0.3095  0.7083     43.6168                0.2774              0.1449   1.7000
+    OrthogonalMatchingPursuit 0.4701 0.3372  0.7018     44.1005                0.2694              0.1354   0.2000
+             TweedieRegressor 0.4843 0.3549  0.6835     45.4336                0.2473              0.1092   0.1000
+                    LinearSVR 0.4848 0.3282  0.6829     45.4800                0.2466              0.1083   8.9000
+                  LassoLarsIC 0.5021 0.3760  0.6598     47.1100                0.2196              0.0764   0.3000
+             PoissonRegressor 0.5273 0.3951  0.6248     49.4726                0.1804              0.0300   0.1000
                 REF ols_blend 0.5436 0.3792  0.6012     51.0053                0.1550              0.0000   0.0000
-               GammaRegressor 0.5670 0.3902  0.5662     53.1923                0.1188             -0.0429   0.4000
+               GammaRegressor 0.5676 0.3907  0.5652     53.2561                0.1178             -0.0441   0.1000
               REF persistence 0.6434 0.4172  0.4414     60.3644                0.0000             -0.1835   0.0000
-   PassiveAggressiveRegressor 0.6530 0.4876  0.4247     61.2609               -0.0149             -0.2011   0.5000
-           ExtraTreeRegressor 0.6882 0.4508  0.3609     64.5660               -0.0696             -0.2659   1.3000
-        DecisionTreeRegressor 0.6974 0.4563  0.3437     65.4320               -0.0839             -0.2828   5.6000
-                   ElasticNet 0.7476 0.6194  0.2458     70.1395               -0.1619             -0.3751   0.6000
-               DummyRegressor 0.8634 0.7199 -0.0059     81.0024               -0.3419             -0.5881   0.3000
-                    LassoLars 0.8634 0.7199 -0.0059     81.0024               -0.3419             -0.5881   0.4000
-                        Lasso 0.8634 0.7199 -0.0059     81.0024               -0.3419             -0.5881   0.4000
+   PassiveAggressiveRegressor 0.6475 0.4817  0.4343     60.7461               -0.0063             -0.1910   0.2000
+        DecisionTreeRegressor 0.6866 0.4433  0.3639     64.4152               -0.0671             -0.2629   4.9000
+           ExtraTreeRegressor 0.7019 0.4595  0.3351     65.8564               -0.0910             -0.2912   0.9000
+                   ElasticNet 0.7476 0.6194  0.2458     70.1395               -0.1619             -0.3751   0.3000
+               DummyRegressor 0.8634 0.7199 -0.0059     81.0024               -0.3419             -0.5881   0.1000
+                    LassoLars 0.8634 0.7199 -0.0059     81.0024               -0.3419             -0.5881   0.1000
+                        Lasso 0.8634 0.7199 -0.0059     81.0024               -0.3419             -0.5881   0.2000
    diverged with default settings (left out): ['SGDRegressor', 'Lars']
-   models better than ols_blend: 17 of 27  -> ['HistGradientBoostingRegressor', 'LGBMRegressor', 'CatBoostRegressor', 'ExtraTreesRegressor', 'RandomForestRegressor', 'XGBRegressor', 'BayesianRidge', 'RidgeCV', 'LinearRegression', 'Ridge']
+   models better than ols_blend: 16 of 26  -> ['HistGradientBoostingRegressor', 'LGBMRegressor', 'CatBoostRegressor', 'ExtraTreesRegressor', 'RandomForestRegressor', 'XGBRegressor', 'BayesianRidge', 'RidgeCV', 'LinearRegression', 'Ridge']

@@ -1,0 +1,69 @@
+
+====================================================================================================
+05_baseline_models  |  configs ['15x1', '60x1', '15x4']  |  models ['ridge', 'lgbm']  |  elf_common v1.4
+====================================================================================================
+[15x1] res 15 min, horizon 1 step(s) = 15 min ahead | bins with data 131,424 | rows 131,038 (lost to lags/targets/gaps 386) | features 259 statistics 35 + calendar 8 + energy 6 + lags_rolling 210
+      [15x1] ridge fold 1/4: train 20,967 -> predict 20,966  (0 s)
+      [15x1] ridge fold 2/4: train 41,933 -> predict 20,966  (0 s)
+      [15x1] ridge fold 3/4: train 62,899 -> predict 20,966  (1 s)
+      [15x1] ridge fold 4/4: train 83,865 -> predict 20,966  (1 s)
+      [15x1] ridge final fit on 104,831 dev rows -> 26,207 test rows  (2 s)
+      [15x1] lgbm fold 1/4: train 20,967 -> predict 20,966  (4 s)
+      [15x1] lgbm fold 2/4: train 41,933 -> predict 20,966  (9 s)
+      [15x1] lgbm fold 3/4: train 62,899 -> predict 20,966  (16 s)
+      [15x1] lgbm fold 4/4: train 83,865 -> predict 20,966  (23 s)
+      [15x1] lgbm final fit on 104,831 dev rows -> 26,207 test rows  (31 s)
+
+[15x1]  RMSE (kW); dev_oof rows 83,864 | final rows 26,207
+split        dev_oof   final  skill_vs_persistence_final  skill_vs_ols_blend_final
+model                                                                             
+lgbm          0.3862  0.3107                      0.3641                    0.3226
+ridge         0.4365  0.3683                      0.2462                    0.1970
+ols_blend     0.5357  0.4587                      0.0613                    0.0000
+persistence   0.5687  0.4886                      0.0000                   -0.0653
+   ridge vs ols_blend (final): -19.70%  95% CI -20.74 .. -18.65
+   lgbm vs ols_blend (final): -32.26%  95% CI -33.74 .. -30.81
+[60x1] res 60 min, horizon 1 step(s) = 60 min ahead | bins with data 32,856 | rows 32,758 (lost to lags/targets/gaps 98) | features 203 statistics 35 + calendar 8 + energy 6 + lags_rolling 154
+      [60x1] ridge fold 1/4: train 5,243 -> predict 5,241  (0 s)
+      [60x1] ridge fold 2/4: train 10,484 -> predict 5,241  (0 s)
+      [60x1] ridge fold 3/4: train 15,725 -> predict 5,241  (0 s)
+      [60x1] ridge fold 4/4: train 20,966 -> predict 5,241  (0 s)
+      [60x1] ridge final fit on 26,207 dev rows -> 6,551 test rows  (0 s)
+      [60x1] lgbm fold 1/4: train 5,243 -> predict 5,241  (2 s)
+      [60x1] lgbm fold 2/4: train 10,484 -> predict 5,241  (5 s)
+      [60x1] lgbm fold 3/4: train 15,725 -> predict 5,241  (8 s)
+      [60x1] lgbm fold 4/4: train 20,966 -> predict 5,241  (11 s)
+      [60x1] lgbm final fit on 26,207 dev rows -> 6,551 test rows  (15 s)
+
+[60x1]  RMSE (kW); dev_oof rows 20,964 | final rows 6,551
+split        dev_oof   final  skill_vs_persistence_final  skill_vs_ols_blend_final
+model                                                                             
+lgbm          0.4739  0.3852                      0.3411                    0.2322
+ridge         0.5081  0.4308                      0.2630                    0.1413
+ols_blend     0.6014  0.5017                      0.1418                    0.0000
+persistence   0.7022  0.5845                      0.0000                   -0.1652
+   ridge vs ols_blend (final): -14.13%  95% CI -15.73 .. -12.18
+   lgbm vs ols_blend (final): -23.22%  95% CI -25.03 .. -21.35
+[15x4] res 15 min, horizon 4 step(s) = 60 min ahead | bins with data 131,424 | rows 131,032 (lost to lags/targets/gaps 392) | features 259 statistics 35 + calendar 8 + energy 6 + lags_rolling 210
+      [15x4] ridge fold 1/4: train 20,962 -> predict 20,965  (0 s)
+      [15x4] ridge fold 2/4: train 41,927 -> predict 20,965  (0 s)
+      [15x4] ridge fold 3/4: train 62,892 -> predict 20,965  (1 s)
+      [15x4] ridge fold 4/4: train 83,857 -> predict 20,965  (1 s)
+      [15x4] ridge final fit on 104,825 dev rows -> 26,204 test rows  (2 s)
+      [15x4] lgbm fold 1/4: train 20,962 -> predict 20,965  (4 s)
+      [15x4] lgbm fold 2/4: train 41,927 -> predict 20,965  (9 s)
+      [15x4] lgbm fold 3/4: train 62,892 -> predict 20,965  (15 s)
+      [15x4] lgbm fold 4/4: train 83,857 -> predict 20,965  (22 s)
+      [15x4] lgbm final fit on 104,825 dev rows -> 26,204 test rows  (31 s)
+
+[15x4]  RMSE (kW); dev_oof rows 83,860 | final rows 26,204
+split        dev_oof   final  skill_vs_persistence_final  skill_vs_ols_blend_final
+model                                                                             
+lgbm          0.7021  0.5898                      0.2705                    0.1075
+ridge         0.7611  0.6492                      0.1970                    0.0175
+ols_blend     0.7777  0.6608                      0.1827                    0.0000
+persistence   0.9511  0.8084                      0.0000                   -0.2235
+   ridge vs ols_blend (final): -1.75%  95% CI -3.33 .. -0.18
+   lgbm vs ols_blend (final): -10.75%  95% CI -12.03 .. -9.33
+
+Saved in C:\Users\User\Documents\Σπουδές\ELF_UCI_Household\results\05_baseline_models: scores.csv, predictions_*.csv, report.txt, 3 plots  |  leaderboard updated

@@ -1,0 +1,18 @@
+
+[15x1] probabilistic scores (pinball: lower = better; coverage of the 80% interval)
+                                  n  pinball_0.1  pinball_0.5  pinball_0.9  pinball_mean  coverage_pct  width_kW
+split   method                                                                                                  
+dev_oof Q_quantile_lgbm       83864       0.0429       0.1012       0.0740        0.0727       73.5286    0.6154
+        R_residual_quantiles  83864       0.0539       0.1032       0.0738        0.0770       79.9676    0.6191
+final   Q_quantile_lgbm       26207       0.0344       0.0814       0.0587        0.0582       74.7587    0.5105
+        R_residual_quantiles  26207       0.0440       0.0825       0.0607        0.0624       84.7102    0.6190
+   [15x1] done in 106 s
+
+[60x1] probabilistic scores (pinball: lower = better; coverage of the 80% interval)
+                                  n  pinball_0.1  pinball_0.5  pinball_0.9  pinball_mean  coverage_pct  width_kW
+split   method                                                                                                  
+dev_oof Q_quantile_lgbm       20964       0.0583       0.1476       0.0953        0.1004       71.7945    0.8522
+        R_residual_quantiles  20964       0.0656       0.1490       0.0921        0.1022       79.8512    0.9594
+final   Q_quantile_lgbm        6551       0.0477       0.1191       0.0766        0.0811       73.3934    0.7753
+        R_residual_quantiles   6551       0.0575       0.1242       0.0794        0.0870       85.1931    0.9593
+   [60x1] done in 47 s

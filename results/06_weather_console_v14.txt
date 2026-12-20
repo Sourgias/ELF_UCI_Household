@@ -1,0 +1,96 @@
+
+====================================================================================================
+06_weather  |  configs ['15x1', '60x1', '15x4']  |  variants ['none', 'wx', 'wx_plus']  |  models ['ridge', 'lgbm']  |  elf_common v1.4
+====================================================================================================
+[15x1] res 15 min, horizon 1 step(s) = 15 min ahead | bins with data 131,424 | rows 131,038 (lost to lags/targets/gaps 386) | features 264 statistics 35 + calendar 8 + energy 6 + lags_rolling 210 + weather 5
+[15x1] identical rows for all variants: 131,038 (of 131,038) | weather columns ['wx_temperature_2m', 'wx_apparent_temperature', 'wx_wind_speed_10m', 'wx_relative_humidity_2m', 'wx_rain'] + ['wx_hdd', 'wx_temp_mean_24h']
+   [15x1] ridge  none     done in 2 s
+   [15x1] ridge  wx       done in 2 s
+   [15x1] ridge  wx_plus  done in 2 s
+   [15x1] lgbm   none     done in 30 s
+   [15x1] lgbm   wx       done in 31 s
+   [15x1] lgbm   wx_plus  done in 31 s
+
+[15x1] RMSE (kW)
+split          dev_oof   final
+model variant                 
+lgbm  none      0.3862  0.3107
+      wx        0.3863  0.3097
+      wx_plus   0.3858  0.3102
+ridge none      0.4365  0.3683
+      wx        0.4364  0.3682
+      wx_plus   0.4364  0.3682
+   RMSE change vs 'none' (%, day-block bootstrap 95% CI; negative = weather helps):
+     ridge  wx       dev_oof   -0.02%  [-0.04, -0.01]  CI excludes 0: yes
+     ridge  wx_plus  dev_oof   -0.01%  [-0.03, +0.00]  CI excludes 0: no
+     lgbm   wx       dev_oof   +0.03%  [-0.13, +0.20]  CI excludes 0: no
+     lgbm   wx_plus  dev_oof   -0.10%  [-0.26, +0.06]  CI excludes 0: no
+     ridge  wx       final     -0.03%  [-0.07, +0.00]  CI excludes 0: no
+     ridge  wx_plus  final     -0.03%  [-0.06, +0.01]  CI excludes 0: no
+     lgbm   wx       final     -0.34%  [-0.64, -0.02]  CI excludes 0: yes
+     lgbm   wx_plus  final     -0.16%  [-0.44, +0.14]  CI excludes 0: no
+[60x1] res 60 min, horizon 1 step(s) = 60 min ahead | bins with data 32,856 | rows 32,758 (lost to lags/targets/gaps 98) | features 208 statistics 35 + calendar 8 + energy 6 + lags_rolling 154 + weather 5
+[60x1] identical rows for all variants: 32,758 (of 32,758) | weather columns ['wx_temperature_2m', 'wx_apparent_temperature', 'wx_wind_speed_10m', 'wx_relative_humidity_2m', 'wx_rain'] + ['wx_hdd', 'wx_temp_mean_24h']
+   [60x1] ridge  none     done in 0 s
+   [60x1] ridge  wx       done in 0 s
+   [60x1] ridge  wx_plus  done in 0 s
+   [60x1] lgbm   none     done in 14 s
+   [60x1] lgbm   wx       done in 15 s
+   [60x1] lgbm   wx_plus  done in 15 s
+
+[60x1] RMSE (kW)
+split          dev_oof   final
+model variant                 
+lgbm  none      0.4739  0.3852
+      wx        0.4740  0.3839
+      wx_plus   0.4743  0.3845
+ridge none      0.5081  0.4308
+      wx        0.5074  0.4304
+      wx_plus   0.5075  0.4305
+   RMSE change vs 'none' (%, day-block bootstrap 95% CI; negative = weather helps):
+     ridge  wx       dev_oof   -0.13%  [-0.21, -0.04]  CI excludes 0: yes
+     ridge  wx_plus  dev_oof   -0.11%  [-0.20, -0.03]  CI excludes 0: yes
+     lgbm   wx       dev_oof   +0.01%  [-0.30, +0.32]  CI excludes 0: no
+     lgbm   wx_plus  dev_oof   +0.08%  [-0.21, +0.39]  CI excludes 0: no
+     ridge  wx       final     -0.10%  [-0.25, +0.05]  CI excludes 0: no
+     ridge  wx_plus  final     -0.07%  [-0.23, +0.09]  CI excludes 0: no
+     lgbm   wx       final     -0.33%  [-0.83, +0.16]  CI excludes 0: no
+     lgbm   wx_plus  final     -0.17%  [-0.83, +0.33]  CI excludes 0: no
+[15x4] res 15 min, horizon 4 step(s) = 60 min ahead | bins with data 131,424 | rows 131,032 (lost to lags/targets/gaps 392) | features 264 statistics 35 + calendar 8 + energy 6 + lags_rolling 210 + weather 5
+[15x4] identical rows for all variants: 131,032 (of 131,032) | weather columns ['wx_temperature_2m', 'wx_apparent_temperature', 'wx_wind_speed_10m', 'wx_relative_humidity_2m', 'wx_rain'] + ['wx_hdd', 'wx_temp_mean_24h']
+   [15x4] ridge  none     done in 2 s
+   [15x4] ridge  wx       done in 2 s
+   [15x4] ridge  wx_plus  done in 2 s
+   [15x4] lgbm   none     done in 31 s
+   [15x4] lgbm   wx       done in 31 s
+   [15x4] lgbm   wx_plus  done in 31 s
+
+[15x4] RMSE (kW)
+split          dev_oof   final
+model variant                 
+lgbm  none      0.7021  0.5898
+      wx        0.7018  0.5884
+      wx_plus   0.7013  0.5896
+ridge none      0.7611  0.6492
+      wx        0.7600  0.6487
+      wx_plus   0.7602  0.6488
+   RMSE change vs 'none' (%, day-block bootstrap 95% CI; negative = weather helps):
+     ridge  wx       dev_oof   -0.15%  [-0.23, -0.07]  CI excludes 0: yes
+     ridge  wx_plus  dev_oof   -0.12%  [-0.21, -0.03]  CI excludes 0: yes
+     lgbm   wx       dev_oof   -0.04%  [-0.26, +0.15]  CI excludes 0: no
+     lgbm   wx_plus  dev_oof   -0.12%  [-0.33, +0.07]  CI excludes 0: no
+     ridge  wx       final     -0.07%  [-0.23, +0.09]  CI excludes 0: no
+     ridge  wx_plus  final     -0.06%  [-0.23, +0.10]  CI excludes 0: no
+     lgbm   wx       final     -0.23%  [-0.51, +0.08]  CI excludes 0: no
+     lgbm   wx_plus  final     -0.02%  [-0.34, +0.25]  CI excludes 0: no
+
+Weather share of the total gain importance of the gbm (%):
+config variant  weather_gain_share_pct
+  15x1      wx                    0.14
+  15x1 wx_plus                    0.21
+  60x1      wx                    0.77
+  60x1 wx_plus                    0.96
+  15x4      wx                    1.81
+  15x4 wx_plus                    2.27
+
+Saved in C:\Users\User\Documents\Σπουδές\ELF_UCI_Household\results\06_weather  |  leaderboard updated
